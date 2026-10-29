@@ -1,0 +1,21 @@
+{%- comment -%} Sign-off banner at the bottom of the home page (closing in index.md) {%- endcomment -%}
+{%- if page.closing %}
+<section class="home-section">
+  <div class="closing reveal">
+    <div class="closing__glow" aria-hidden="true"></div>
+    <span class="closing__icon">{% include icon.html name="chip" %}</span>
+    <h2 class="closing__title">{{ page.closing.title }}</h2>
+    {%- if page.closing.text %}
+    <p class="closing__text">{{ page.closing.text }}</p>
+    {%- endif %}
+    <div class="closing__actions">
+      <a class="btn btn--primary" href="{{ '/components/' | relative_url }}">
+        Start exploring {% include icon.html name="arrow-right" %}
+      </a>
+      <a class="btn btn--ghost" href="{{ '/components/getting-started/arduino-setup/' | relative_url }}">
+        {% include icon.html name="book" %} Arduino Setup
+      </a>
+    </div>
+  </div>
+</section>
+{%- endif %}

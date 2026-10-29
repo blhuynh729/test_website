@@ -1,0 +1,35 @@
+{%- assign groups = site.pages | where: "layout", "group" -%}
+{%- assign categories = site.pages | where: "layout", "category" -%}
+{%- assign all_components = site.pages | where: "layout", "component" -%}
+{%- comment -%} Count only real components (skip categories like guides that set item_label) {%- endcomment -%}
+{%- assign component_count = 0 -%}
+{%- assign category_count = 0 -%}
+{%- for cat in categories -%}
+  {%- unless cat.item_label -%}
+    {%- assign n = all_components | where: "category", cat.category | size -%}
+    {%- assign component_count = component_count | plus: n -%}
+    {%- assign category_count = category_count | plus: 1 -%}
+  {%- endunless -%}
+{%- endfor -%}
+<section class="hero">
+  {% include hero-circuit.html %}
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="hero__badge reveal"><span class="hero__badge-dot"></span>{{ page.hero_badge | default: site.course }}</p>
+    <h1 class="hero__title reveal" style="--i: 1">{{ page.hero_title | default: site.title }}</h1>
+    <p class="hero__lead reveal" style="--i: 2">{{ page.hero_lead | default: site.description }}</p>
+    <div class="hero__actions reveal" style="--i: 3">
+      <a class="btn btn--primary" href="{{ '/components/' | relative_url }}">
+        Browse components {% include icon.html name="arrow-right" %}
+      </a>
+      <button class="btn btn--ghost" type="button" data-search-open>
+        {% include icon.html name="search" %} Search <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <dl class="hero__stats reveal" style="--i: 4">
+      <div><dt>Groups</dt><dd data-count-to="{{ groups.size }}">{{ groups.size }}</dd></div>
+      <div><dt>Categories</dt><dd data-count-to="{{ category_count }}">{{ category_count }}</dd></div>
+      <div><dt>Components</dt><dd data-count-to="{{ component_count }}">{{ component_count }}</dd></div>
+    </dl>
+  </div>
+</section>

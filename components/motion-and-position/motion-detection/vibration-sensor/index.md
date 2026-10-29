@@ -11,7 +11,7 @@ keywords: ["vibration", "piezo", "knock"]
 
 The vibration sensor converts vibration into an electric signal.
 
-{% include figure.html src="images/vibration_sensor.png" caption="Vibration Sensor" caption_prefix="Fig 1:" width="60%" %}
+{% include figure.html src="images/vibration_sensor.png" caption="Vibration Sensor" link="https://www.keyestudio.com/products/keyestudio-analog-piezoelectric-ceramic-vibration-sensor-for-arduino" caption_prefix="Fig 1:" width="60%" %}
 
 ### How it works
 

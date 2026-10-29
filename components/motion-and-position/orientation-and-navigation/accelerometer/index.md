@@ -10,7 +10,7 @@ keywords: ["ADXL345", "acceleration", "gravity", "I2C"]
 
 An accelerometer measures the direction and magnitude of acceleration forces acting on the sensor, including gravity. By reading the acceleration on the X, Y, and Z axes, you can determine which way is "down" (gravity pulls at ~9.8 m/s²), detect tilt, freefall, or sudden movement. A commonly used module is the ADXL345, a 3-axis digital accelerometer that communicates over I2C or SPI.
 
-For projects that need both an accelerometer and a compass (magnetometer), see also the [LSM303 Accelerometer and Compass](../accelerometer-compass/) page.
+For projects that need both an accelerometer and a compass (magnetometer), see also the [LSM9DS1 Accelerometer, Compass, and Gyroscope](../accelerometer-compass/) page.
 
 ### How it works
 

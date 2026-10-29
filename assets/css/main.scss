@@ -34,6 +34,10 @@
 
 // Pages: one-off page styles
 @use "pages/home";
+@use "pages/home/welcome";
+@use "pages/home/outcomes";
+@use "pages/home/getting-started";
+@use "pages/home/closing";
 @use "pages/catalog";
 
 // Utilities: animations and motion preferences (last so they win)

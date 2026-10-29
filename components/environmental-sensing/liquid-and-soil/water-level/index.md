@@ -38,7 +38,7 @@ The reading jumps up as soon as water touches the traces and then rises more slo
 
 ## Pinout
 
-{% include figure.html src="images/water_level_sensor_pinout.png" caption="Water Level Sensor Pinout" caption_prefix="Fig 2:" width="60%" %}
+{% include figure.html src="images/water_level_sensor_pinout.png" caption="Water Level Sensor Pinout" link="https://lastminuteengineers.com/water-level-sensor-arduino-tutorial/" caption_prefix="Fig 2:" width="60%" %}
 
 | Pin | Connect to Arduino | Description |
 | :---- | :---- | :---- |

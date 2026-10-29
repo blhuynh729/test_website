@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Stepper Motors"
 category: "common-components"
 order: 2

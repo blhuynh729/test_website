@@ -1,0 +1,14 @@
+{%- assign groups = site.pages | where: "layout", "group" -%}
+{%- assign loose_categories = site.pages | where: "layout", "category" | where_exp: "c", "c.group == nil" -%}
+{%- assign sections = groups | concat: loose_categories | sort: "order" -%}
+<section class="home-section">
+  <div class="home-section__head reveal">
+    <p class="eyebrow">Browse by type</p>
+    <h2>What are you interested in sensing?</h2>
+  </div>
+  <div class="card-grid card-grid--categories">
+    {%- for section in sections %}
+    {% include category-card.html section=section index=forloop.index0 %}
+    {%- endfor %}
+  </div>
+</section>

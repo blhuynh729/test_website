@@ -1,0 +1,33 @@
+{%- comment -%} Welcome text (index.md body) beside the course information card {%- endcomment -%}
+{%- assign welcome = content | strip -%}
+{%- if welcome != "" or page.course_info %}
+<section class="home-section welcome">
+  <div class="welcome__text reveal">
+    <p class="eyebrow">{{ page.welcome_eyebrow | default: "Welcome" }}</p>
+    {%- if page.welcome_title %}
+    <h2>{{ page.welcome_title }}</h2>
+    {%- endif %}
+    <div class="prose welcome__prose">{{ content }}</div>
+  </div>
+
+  {%- if page.course_info %}
+  <aside class="course-card reveal" style="--i: 1" aria-labelledby="course-card-title">
+    <div class="course-card__head">
+      <span class="course-card__icon">{% include icon.html name="book" %}</span>
+      <h3 id="course-card-title">Course Information</h3>
+    </div>
+    <dl class="course-card__list">
+      {%- for item in page.course_info %}
+      <div class="course-card__row">
+        <dt>{{ item.label }}</dt>
+        <dd>{{ item.value }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+    {%- if page.course_note %}
+    <p class="course-card__note">{% include icon.html name="tip" %}<span>{{ page.course_note }}</span></p>
+    {%- endif %}
+  </aside>
+  {%- endif %}
+</section>
+{%- endif %}

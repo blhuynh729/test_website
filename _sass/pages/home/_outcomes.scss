@@ -1,0 +1,50 @@
+// "What you will learn" grid
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color var(--dur) ease, transform var(--dur) var(--ease-out);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+    transform: translateY(-3px);
+
+    .outcome__icon {
+      transform: scale(1.08) rotate(-6deg);
+    }
+  }
+}
+
+.outcome__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--brand) 13%, transparent);
+  color: var(--brand);
+  transition: transform 500ms var(--ease-spring);
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.outcome__text {
+  font-weight: 500;
+  line-height: 1.45;
+}

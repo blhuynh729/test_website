@@ -1,159 +1,183 @@
 ---
-title: "Accelerometer and Compass (LSM303)"
+title: "Accelerometer, Compass, and Gyroscope (LSM9DS1)"
 category: "orientation-and-navigation"
-order: 4
-summary: "Which way is down? An accelerometer and a magnetometer on one board."
+order: 3
+summary: "How am I moving? Measures acceleration, rotation, and magnetic heading on one 9-DOF board."
 thumbnail: "images/LSM9DS1.png"
-keywords: ["LSM303", "accelerometer", "magnetometer", "compass"]
+keywords: ["LSM9DS1", "IMU", "9-DOF", "gyroscope", "accelerometer", "magnetometer", "compass"]
 ---
 
 ## Description
 
-The LSM303 has two sensors: an accelerometer and a magnetometer. The accelerometer detects the direction and magnitude of forces on the sensor, while the magnetometer detects the direction and magnitude of magnetic fields.
+The LSM9DS1 has three sensors: an accelerometer, a gyroscope, and a magnetometer. The accelerometer detects the direction and magnitude of forces on the sensor, the gyroscope measures rotational rate around each axis, and the magnetometer detects the direction and magnitude of magnetic fields.
 
-{% include figure.html src="images/LSM9DS1.png" caption="LSM303 Accelerometer and Compass" caption_prefix="Fig 1:" width="60%" %}
+{% include figure.html src="images/LSM9DS1.png" caption="The breakout board of the LSM9DS1" link="https://learn.adafruit.com/adafruit-lsm9ds1-accelerometer-plus-gyro-plus-magnetometer-9-dof-breakout/overview" caption_prefix="Fig 1:" width="60%" %}
 
 ### How it works
 
-The LSM303 combines the two sensors described on the [Accelerometer](../accelerometer/) and [Compass](../compass/) pages:
+The LSM9DS1 is an **IMU** (inertial measurement unit) with three sensors, each measuring along three axes (X, Y, Z). That's 9 measurements in total, which is why the board is called **9-DOF** (nine degrees of freedom).
 
-- The **accelerometer** measures gravity, so it knows which way is down and how the board is tilted.
-- The **magnetometer** measures Earth's magnetic field, so it knows which way magnetic north is.
+| Sensor | Measures | Tells you |
+| ------ | -------- | --------- |
+| **Accelerometer** | Acceleration, including gravity (m/s²) | Which way is down, tilt, bumps, and shakes (see the [Accelerometer](../accelerometer/) page) |
+| **Gyroscope** | How fast it's rotating (degrees per second) | Turning speed around each axis |
+| **Magnetometer** | Magnetic field (µT) | Which way magnetic north is (see the [Compass](../compass/) page) |
 
-On its own, a magnetometer only gives a correct heading when it's held flat. With both sensors on one board, the accelerometer's tilt reading can correct the compass heading. This is called a **tilt-compensated compass**, and it's how phones and drones know which way they're facing.
+Each sensor has weaknesses that the others make up for:
 
-### Key specs (LSM303DLHC)
+- The **gyroscope** responds quickly and smoothly, but it measures *rotation speed*, not angle. To get an angle you add up its readings over time, and small errors build up, so the angle slowly "drifts."
+- The **accelerometer** always knows which way is down, which corrects that drift, but it's jumpy whenever the board moves.
+- The **magnetometer** adds the compass heading. Combined with the accelerometer's tilt reading, it can work out the heading even when the board isn't flat (a **tilt-compensated compass**).
+
+Combining the sensors this way is called **sensor fusion**, and it's how phones, game controllers, and drones know their orientation.
+
+### Key specs (LSM9DS1)
 
 | Spec | Value |
 | ---- | ----- |
 | Supply voltage (breakout) | 3 – 5 V |
-| Accelerometer range | ±2, ±4, ±8, or ±16 g |
-| Magnetometer range | ±1.3 to ±8.1 gauss |
-| Interface | I2C (accelerometer `0x19`, magnetometer `0x1E`) |
+| Accelerometer range | ±2, ±4, ±8, or ±16 g (the example uses ±2 g) |
+| Gyroscope range | ±245, ±500, or ±2000 °/s (the example uses ±245 °/s) |
+| Magnetometer range | ±4, ±8, ±12, or ±16 gauss (the example uses ±4 gauss) |
+| Interface | I2C (accelerometer/gyroscope `0x6B`, magnetometer `0x1E`) or SPI |
+| Extras | Built-in temperature sensor |
 
 ### Things to know
 
+- **A flat board reads about 9.8 m/s² on Z.** That's gravity, not motion. The example code uses this to light the LED when the sensor is flat.
+- **The gyroscope reads close to, but not exactly, 0 when still.** Average a few seconds of readings at rest and subtract that offset to reduce drift.
+- **The heading in the example assumes the board is flat.** Tilting it changes the heading unless you add tilt compensation.
 - **Calibrate the magnetometer** by rotating the board slowly in all directions and recording the minimum and maximum readings on each axis.
 - **Correct for declination.** Magnetic north differs from true north by about 13° east in Northern California.
-- **Keep it away from motors, speakers, and steel,** which bend the magnetic field it's measuring.
-- **The example code steers toward a heading.** It compares the current heading with `targetHeading`, which is useful for robots that need to drive in a specific direction.
+- **Keep it away from motors, speakers, laptops, and steel,** which bend the magnetic field it's measuring.
 
 
 ## Pinout
 
-{% include figure.html src="images/LSM9DS1_Pinout.png" caption="LSM303 Pinout" caption_prefix="Fig 2:" width="60%" %}
+{% include figure.html src="images/LSM9DS1_Pinout.png" caption="Pins of a LSM9DS1" link="https://learn.adafruit.com/adafruit-lsm9ds1-accelerometer-plus-gyro-plus-magnetometer-9-dof-breakout/pinouts" caption_prefix="Fig 2:" width="60%" %}
+
+As you can see, there are many pins on the LSM9DS1, but we only need 4 of them.
+
+| Pin | Function | Description |
+| :---- | :---- | :---- |
+| VIN | Power Supply | Supplies 5V to sensor |
+| GND | Common Ground | Common Ground |
+| SDA | Serial Data | I2C data line |
+| SCL | Serial Clock | I2C clock line |
 
 ## Wiring
 
-{% include figure.html src="images/LSM9DS1_wiring.png" caption="LSM303 Wiring" caption_prefix="Fig 3:" width="80%" %}
-Connect the Vin to 5V and Gnd to ground. Connect the SCL and SDA pins to the respective pins on the arduino. To operate the board, you’ll need to download the “Adafruit_Sensor” and “Adafruit_LSM303DLHC” libraries in the Arduino IDE.
+{% include figure.html src="images/LSM9DS1_wiring.png" caption="Wiring for LSM9DS1" link="https://learn.adafruit.com/adafruit-lsm9ds1-accelerometer-plus-gyro-plus-magnetometer-9-dof-breakout/arduino-code" caption_prefix="Fig 3:" width="80%" %}
+
+Connect the Vin to 5V and Gnd to ground. Connect the SCL and SDA pins to the respective pins on the Arduino. To operate the board, you'll need to download the "Adafruit_Sensor" and "Adafruit_LSM9DS1" libraries in the Arduino IDE.
 
 ## Example Code
+
+The code below outputs acceleration, gyroscope, and magnetic data on the x, y, and z axes.
+
+* The acceleration data is referenced as `accelEvent.acceleration.[]`
+* The gyroscope data is referenced as `gyroEvent.gyro.[]`
+* The magnetic data is referenced as `magEvent.magnetic.[]`
+
+Where `[]` is x, y, or z.
+
+The code is programmed to light up the built-in LED when acceleration in the z axis is greater than 9.5 m/s², which is to say when the sensor is roughly flat.
+
+For the magnetic data, the code assumes that the sensor is lying flat, and uses arctangent to determine the heading direction of the sensor. The result is a compass heading in degrees from 0 to 360, where 0° is North, 90° is East, 180° is South, and 270° is West.
+
+> **Note:** The magnetometer is easily disrupted by the magnetic fields of nearby electric appliances such as laptops, so getting accurate compass readings in practice can be difficult. Good luck!
+
 ```arduino
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
-#include <Adafruit_LSM303_U.h>
+#include <Adafruit_LSM9DS1.h>
 
 // This is the desired direction of travel
 // expressed as a 0-360 degree compass heading
-// 0.0 = North
-// 90.0 = East
+// 0.0   = North
+// 90.0  = East
 // 180.0 = South
-// 270 = West
+// 270.0 = West
 const float targetHeading = 0.0;
 const float Pi = 3.14159;
 
-/* Assign a unique ID to this sensor at the same time */
-Adafruit_LSM303_Accel_Unified accel = Adafruit_LSM303_Accel_Unified(54321);
+/* Create LSM9DS1 object */
+Adafruit_LSM9DS1 lsm = Adafruit_LSM9DS1();
 
-/* Assign a unique ID to this sensor at the same time */
-Adafruit_LSM303_Mag_Unified mag = Adafruit_LSM303_Mag_Unified(12345);
+void setupSensor() {
+  // Set accelerometer range
+  lsm.setupAccel(lsm.LSM9DS1_ACCELRANGE_2G);
 
-void setup(void)
-{
-#ifndef ESP8266
-  while (!Serial);     // will pause Zero, Leonardo, etc until serial console opens
-#endif
-  Serial.begin(9600);
-  Serial.println("Accelerometer Test"); Serial.println("");
+  // Set magnetometer sensitivity
+  lsm.setupMag(lsm.LSM9DS1_MAGGAIN_4GAUSS);
 
-  /* Initialise the sensor */
-  if(!accel.begin())
-  {
-    /* There was a problem detecting the ADXL345 ... check your connections */
-    Serial.println("Ooops, no LSM303 detected ... Check your wiring!");
-    while(1);
-  }
-  mag.enableAutoRange(true);
-
-  /* Initialise the sensor */
-  if(!mag.begin())
-  {
-    /* There was a problem detecting the LSM303 ... check your connections */
-    Serial.println("Ooops, no LSM303 detected ... Check your wiring!");
-    while(1);
-  }
-
+  // Set gyroscope range
+  lsm.setupGyro(lsm.LSM9DS1_GYROSCALE_245DPS);
 }
 
-void loop(void)
-{
-  /* Get a new sensor event */
-  sensors_event_t event;
-  accel.getEvent(&event);
- 
-  if(event.acceleration.z>9.5){
-  digitalWrite(LED_BUILTIN,HIGH);
-  }
-  else{
-    digitalWrite(LED_BUILTIN,LOW);
+void setup(void) {
+#ifndef ESP8266
+  while (!Serial);
+#endif
+  Serial.begin(9600);
+  Serial.println("LSM9DS1 Test"); Serial.println("");
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  /* Initialise the sensor */
+  if (!lsm.begin()) {
+    Serial.println("Ooops, no LSM9DS1 detected ... Check your wiring!");
+    while (1);
   }
 
-  /* Display the results (acceleration is measured in m/s^2) */
+  setupSensor();
+}
+
+void loop(void) {
+  /* Get a new sensor event */
+  sensors_event_t accelEvent, magEvent, gyroEvent, tempEvent;
+  lsm.getEvent(&accelEvent, &magEvent, &gyroEvent, &tempEvent);
+
+  // Light up LED when sensor is roughly flat (z acceleration close to gravity)
+  if (accelEvent.acceleration.z > 9.5) {
+    digitalWrite(LED_BUILTIN, HIGH);
+  } else {
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+
+  /* Display acceleration (m/s^2) */
   Serial.print("acceleration: ");
-  Serial.print("X: "); Serial.print(event.acceleration.x); Serial.print("  ");
-  Serial.print("Y: "); Serial.print(event.acceleration.y); Serial.print("  ");
-  Serial.print("Z: "); Serial.print(event.acceleration.z); Serial.print("  ");
-  Serial.println("m/s^2 ");
+  Serial.print("X: "); Serial.print(accelEvent.acceleration.x); Serial.print("  ");
+  Serial.print("Y: "); Serial.print(accelEvent.acceleration.y); Serial.print("  ");
+  Serial.print("Z: "); Serial.print(accelEvent.acceleration.z); Serial.print("  ");
+  Serial.println("m/s^2");
 
-  /* Note: You can also get the raw (non unified values) for */
-  /* the last data sample as follows. The .getEvent call populates */
-  /* the raw values used below. */
-  //Serial.print("X Raw: "); Serial.print(accel.raw.x); Serial.print("  ");
-  //Serial.print("Y Raw: "); Serial.print(accel.raw.y); Serial.print("  ");
-  //Serial.print("Z Raw: "); Serial.print(accel.raw.z); Serial.println("");
+  /* Display gyroscope data (degrees per second) */
+  Serial.print("gyroscope: ");
+  Serial.print("X: "); Serial.print(gyroEvent.gyro.x); Serial.print("  ");
+  Serial.print("Y: "); Serial.print(gyroEvent.gyro.y); Serial.print("  ");
+  Serial.print("Z: "); Serial.print(gyroEvent.gyro.z); Serial.print("  ");
+  Serial.println("dps");
 
-  /* Get a new sensor event */
-  sensors_event_t event2;
-   mag.getEvent(&event2);
-
-  /* Display the results (magnetic vector values are in micro-Tesla (uT)) */
+  /* Display magnetic data (micro-Tesla) */
   Serial.print("magnetic data: ");
-  Serial.print("X: "); Serial.print(event2.magnetic.x); Serial.print("  ");
-  Serial.print("Y: "); Serial.print(event2.magnetic.y); Serial.print("  ");
-  Serial.print("Z: "); Serial.print(event2.magnetic.z); Serial.print("  ");
+  Serial.print("X: "); Serial.print(magEvent.magnetic.x); Serial.print("  ");
+  Serial.print("Y: "); Serial.print(magEvent.magnetic.y); Serial.print("  ");
+  Serial.print("Z: "); Serial.print(magEvent.magnetic.z); Serial.print("  ");
+  Serial.println("uT");
 
-   // Calculate the angle of the vector y,x
-  float heading = (atan2(event2.magnetic.y,event2.magnetic.x));  // Normalize to 0-360
-   
-  if (heading < 0)
- 
-  { heading = 360 + heading;
+  // Calculate heading in degrees (0-360)
+  float heading = atan2(magEvent.magnetic.y, magEvent.magnetic.x) * 180.0 / Pi;
+
+  if (heading < 0) {
+    heading = 360 + heading;
   }
-   
+
   Serial.print("heading: "); Serial.println(heading);
   Serial.println("/");
-
-  /* Note: You can also get the raw (non unified values) for */
-  /* the last data sample as follows. The .getEvent call populates */
-  /* the raw values used below. */
-  // Serial.print("X Raw: "); Serial.print(mag.raw.x); Serial.print("  ");
-  // Serial.print("Y Raw: "); Serial.print(mag.raw.y); Serial.print("  ");
-  // Serial.print("Z Raw: "); Serial.print(mag.raw.z); Serial.println("");
 
   /* Delay before the next sample */
   delay(1000);
 }
-
 ```
 {: data-filename="accelerometer_compass.ino"}

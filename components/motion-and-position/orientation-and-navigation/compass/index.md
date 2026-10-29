@@ -8,7 +8,7 @@ keywords: ["HMC5883L", "magnetometer", "heading"]
 
 ## Description
 
-A magnetometer (digital compass) detects the direction and strength of magnetic fields, including the Earth's magnetic field. By reading the magnetic field on the X and Y axes, you can calculate the compass heading and determine which way is north. A commonly used module is the HMC5883L 3-axis digital compass. The LSM303 module also includes a magnetometer — see the [LSM303 Accelerometer and Compass](../accelerometer-compass/) page for a combined approach.
+A magnetometer (digital compass) detects the direction and strength of magnetic fields, including the Earth's magnetic field. By reading the magnetic field on the X and Y axes, you can calculate the compass heading and determine which way is north. A commonly used module is the HMC5883L 3-axis digital compass. The LSM9DS1 module also includes a magnetometer — see the [LSM9DS1 Accelerometer, Compass, and Gyroscope](../accelerometer-compass/) page for a combined approach.
 
 **Note:** Magnetometers are sensitive to nearby magnetic fields from electronics (laptops, motors, etc.), so keep the sensor away from such devices for accurate readings.
 
@@ -30,7 +30,7 @@ The HMC5883L contains three **magnetoresistive** sensors at right angles to each
 
 ### Things to know
 
-- **Keep it level.** Tilting the sensor changes the heading. For a compass that works at any angle, see the LSM303 page.
+- **Keep it level.** Tilting the sensor changes the heading. For a compass that works at any angle, see the [LSM9DS1](../accelerometer-compass/) page.
 - **Calibrate it.** Nearby metal and the board itself add a constant offset. Rotating the sensor slowly through a full circle and recording the minimum and maximum X and Y values lets you correct for it.
 - **Check which chip you actually have.** Many low-cost "HMC5883L" / GY-271 boards now use a **QMC5883L** chip (I2C address `0x0D`), which needs a different library. If the sensor isn't found, run an I2C scanner sketch to see its address.
 - **Common uses:** robot navigation, digital compasses, and detecting nearby magnets (for example, a magnet on a door).

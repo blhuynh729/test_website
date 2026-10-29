@@ -1,0 +1,17 @@
+{%- comment -%} "What you will learn": learning_outcomes in index.md {%- endcomment -%}
+{%- if page.learning_outcomes %}
+<section class="home-section">
+  <div class="home-section__head reveal">
+    <p class="eyebrow">What you will learn</p>
+    <h2>{{ page.learning_title | default: "By the end of this course, you will be able to:" }}</h2>
+  </div>
+  <ul class="outcomes">
+    {%- for outcome in page.learning_outcomes %}
+    <li class="outcome reveal" style="--i: {{ forloop.index0 }}">
+      <span class="outcome__icon">{% include icon.html name=outcome.icon %}</span>
+      <span class="outcome__text">{{ outcome.text }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
