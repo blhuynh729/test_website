@@ -1,0 +1,19 @@
+{%- comment -%}
+  Usage: {% include breadcrumbs.html group=group category=category %}
+  Both are optional; whichever is the current page is shown as plain text.
+{%- endcomment -%}
+{%- assign crumb_group = include.group -%}
+{%- assign crumb_cat = include.category -%}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ '/components/' | relative_url }}">Components</a>
+  {%- if crumb_group and crumb_group.url != page.url %}
+  {% include icon.html name="chevron-right" %}
+  <a href="{{ crumb_group.url | relative_url }}">{{ crumb_group.title }}</a>
+  {%- endif %}
+  {%- if crumb_cat and crumb_cat.url != page.url %}
+  {% include icon.html name="chevron-right" %}
+  <a href="{{ crumb_cat.url | relative_url }}">{{ crumb_cat.title }}</a>
+  {%- endif %}
+  {% include icon.html name="chevron-right" %}
+  <span aria-current="page">{{ page.title }}</span>
+</nav>

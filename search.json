@@ -1,0 +1,38 @@
+---
+layout: null
+permalink: /search.json
+---
+{%- assign groups = site.pages | where: "layout", "group" -%}
+{%- assign categories = site.pages | where: "layout", "category" -%}
+{%- assign sections = groups | concat: categories | sort: "order" -%}
+{%- assign components = site.pages | where: "layout", "component" -%}
+[
+{%- for section in sections -%}
+  {%- capture section_icon %}{% include icon.html name=section.icon %}{% endcapture -%}
+  {%- if section.layout == "group" %}{% assign kind = "Group" %}{% else %}{% assign kind = "Category" %}{% endif -%}
+  {
+    "type": "category",
+    "title": {{ section.title | jsonify }},
+    "summary": {{ section.description | jsonify }},
+    "category": {{ kind | jsonify }},
+    "keywords": {% if section.keywords %}{{ section.keywords | jsonify }}{% else %}[]{% endif %},
+    "url": {{ section.url | relative_url | jsonify }},
+    "color": {{ section.color | jsonify }},
+    "icon": {{ section_icon | strip | jsonify }}
+  }{% unless forloop.last and components.size == 0 %},{% endunless %}
+{%- endfor -%}
+{%- for item in components -%}
+  {%- assign cat = categories | where: "category", item.category | first -%}
+  {%- capture item_icon %}{% include icon.html name=cat.icon %}{% endcapture -%}
+  {
+    "type": "component",
+    "title": {{ item.title | jsonify }},
+    "summary": {{ item.summary | jsonify }},
+    "category": {{ cat.title | jsonify }},
+    "keywords": {% if item.keywords %}{{ item.keywords | jsonify }}{% else %}[]{% endif %},
+    "url": {{ item.url | relative_url | jsonify }},
+    "color": {{ cat.color | jsonify }},
+    "icon": {{ item_icon | strip | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

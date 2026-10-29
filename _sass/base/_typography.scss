@@ -1,0 +1,192 @@
+// Headings and long-form Markdown content (.prose)
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent, var(--brand));
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.prose {
+  min-width: 0;
+  color: var(--text);
+  font-size: 1.02rem;
+
+  > * + *,
+  .doc-section > * + * {
+    margin-top: 1.1em;
+  }
+
+  h2 {
+    font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  }
+
+  h3 {
+    margin-top: 1.8em;
+    font-size: 1.2rem;
+  }
+
+  h4 {
+    margin-top: 1.5em;
+    font-size: 1.02rem;
+  }
+
+  h2,
+  h3,
+  h4 {
+    position: relative;
+
+    &:hover .heading-anchor {
+      opacity: 1;
+    }
+  }
+
+  .heading-anchor {
+    margin-left: 0.4em;
+    color: var(--text-subtle);
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease, color var(--dur-fast) ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent, var(--brand));
+      opacity: 1;
+    }
+  }
+
+  p,
+  li {
+    color: color-mix(in srgb, var(--text) 88%, var(--text-muted));
+  }
+
+  a:not(.heading-anchor) {
+    color: var(--accent, var(--brand));
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-fast) ease;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+
+    li + li {
+      margin-top: 0.35em;
+    }
+
+    li::marker {
+      color: var(--accent, var(--brand));
+    }
+  }
+
+  :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--inline-code-bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    font-variant-ligatures: none;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--accent, var(--brand));
+    color: var(--text-muted);
+  }
+
+  hr {
+    height: 1px;
+    margin: 2em 0;
+    border: 0;
+    background: var(--border);
+  }
+
+  img {
+    border-radius: var(--radius);
+  }
+
+  // Pin tables (e.g. "Sensor pin → Arduino pin")
+  // Block + fit-content: hugs narrow tables, scrolls wide ones sideways
+  table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    border-spacing: 0;
+    border-collapse: separate;
+    font-size: 0.94rem;
+  }
+
+  thead th {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  th,
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  // Headers stay on one line; body cells wrap so wide tables fit the card
+  th {
+    white-space: nowrap;
+  }
+
+  td {
+    min-width: 8ch;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr {
+    transition: background-color var(--dur-fast) ease;
+
+    &:hover {
+      background: color-mix(in srgb, var(--accent, var(--brand)) 6%, transparent);
+    }
+  }
+}

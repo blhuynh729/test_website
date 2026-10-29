@@ -1,0 +1,201 @@
+@use "../abstracts/mixins" as *;
+
+// Shared card surface with a cursor-following glow (see assets/js/modules/glow.js)
+.card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) ease, border-color var(--dur) ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent, var(--brand)) 16%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity var(--dur) ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent, var(--brand)) 45%, var(--border));
+    box-shadow: var(--shadow-md);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .card__arrow {
+      transform: translateX(4px);
+      color: var(--accent, var(--brand));
+    }
+  }
+}
+
+.card__arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur) var(--ease-out), color var(--dur) ease;
+}
+
+.card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+// Category card (home page)
+.category-card {
+  gap: 10px;
+  padding: 24px;
+  min-height: 220px;
+}
+
+.category-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  color: var(--accent);
+  @include accent-tint(14%);
+  transition: transform 500ms var(--ease-spring);
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .category-card:hover & {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+
+.category-card__title {
+  font-size: 1.2rem;
+}
+
+.category-card__text {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.category-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    @include accent-tint(10%);
+  }
+}
+
+.category-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+// Component card (category + catalog pages)
+.component-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface-2));
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 18px;
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .component-card:hover & img {
+    transform: scale(1.06);
+  }
+}
+
+.component-card__placeholder {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transition: transform 500ms var(--ease-spring);
+
+  .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .component-card:hover & {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+}
+
+.component-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+}
+
+.component-card__eyebrow {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.component-card__title {
+  font-size: 1.08rem;
+}
+
+.component-card__text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

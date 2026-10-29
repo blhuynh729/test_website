@@ -1,0 +1,40 @@
+---
+# Jekyll needs this front matter to compile the file.
+---
+
+// Entry point: every partial lives in /_sass, grouped by role.
+
+// Base: design tokens, reset, typography
+@use "base/tokens";
+@use "base/reset";
+@use "base/typography";
+
+// Layout: page chrome
+@use "layout/header";
+@use "layout/sidebar";
+@use "layout/docs";
+@use "layout/footer";
+
+// Components: reusable UI pieces
+@use "components/buttons";
+@use "components/cards";
+@use "components/chips";
+@use "components/breadcrumbs";
+@use "components/page-hero";
+@use "components/facts";
+@use "components/sections";
+@use "components/code";
+@use "components/syntax";
+@use "components/figure";
+@use "components/callout";
+@use "components/toc";
+@use "components/pager";
+@use "components/search";
+@use "components/lightbox";
+
+// Pages: one-off page styles
+@use "pages/home";
+@use "pages/catalog";
+
+// Utilities: animations and motion preferences (last so they win)
+@use "utilities/animations";

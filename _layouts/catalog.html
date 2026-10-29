@@ -1,0 +1,53 @@
+---
+layout: docs
+---
+{%- comment -%} The /components/ overview: every group and category with its components {%- endcomment -%}
+{%- assign groups = site.pages | where: "layout", "group" -%}
+{%- assign loose_categories = site.pages | where: "layout", "category" | where_exp: "c", "c.group == nil" -%}
+{%- assign sections = groups | concat: loose_categories | sort: "order" -%}
+{%- assign all_categories = site.pages | where: "layout", "category" | sort: "order" -%}
+{%- assign all_components = site.pages | where: "layout", "component" -%}
+<div class="catalog-page">
+  <header class="page-hero">
+    <div class="page-hero__main">
+      <span class="page-hero__icon reveal">{% include icon.html name="grid" %}</span>
+      <div class="page-hero__text">
+        <p class="eyebrow reveal" style="--i: 1">{{ all_categories.size }} categories · {{ all_components.size }} pages</p>
+        <h1 class="page-hero__title reveal" style="--i: 2">{{ page.title }}</h1>
+        {%- if page.description %}
+        <p class="page-hero__lead reveal" style="--i: 3">{{ page.description }}</p>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+
+  {%- assign intro = content | strip -%}
+  {%- if intro != "" %}
+  <div class="prose category-intro reveal">{{ content }}</div>
+  {%- endif %}
+
+  {%- for section in sections %}
+  <section class="catalog-section" style="--accent: {{ section.color | default: 'var(--brand)' }}">
+    <a class="catalog-section__head reveal" href="{{ section.url | relative_url }}">
+      <span class="catalog-section__icon">{% include icon.html name=section.icon %}</span>
+      <span>
+        <h2>{{ section.title }}</h2>
+        {%- if section.description %}<p>{{ section.description }}</p>{% endif %}
+      </span>
+    </a>
+    {%- if section.layout == "group" %}
+    {%- assign cats = all_categories | where: "group", section.group %}
+    {%- for cat in cats %}
+    {% include category-section.html category=cat %}
+    {%- endfor %}
+    {%- else %}
+    {%- assign items = all_components | where: "category", section.category | sort: "order", "last" %}
+    <div class="card-grid catalog-section__grid">
+      {%- for item in items %}
+      {% include component-card.html item=item category=section index=forloop.index0 %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</div>

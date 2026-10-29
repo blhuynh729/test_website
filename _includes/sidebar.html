@@ -1,0 +1,57 @@
+{%- comment -%}
+  Left navigation, built automatically from the folder tree:
+    group index.md (layout: group)         → section heading
+      category index.md (layout: category) → collapsible list
+        component pages                    → links
+  A category without a `group` is its own section with its pages listed directly.
+{%- endcomment -%}
+{%- assign groups = site.pages | where: "layout", "group" -%}
+{%- assign loose_categories = site.pages | where: "layout", "category" | where_exp: "c", "c.group == nil" -%}
+{%- assign sections = groups | concat: loose_categories | sort: "order" -%}
+{%- assign all_categories = site.pages | where: "layout", "category" | sort: "order" -%}
+{%- assign all_components = site.pages | where: "layout", "component" -%}
+{%- assign overview_url = '/components/' -%}
+<aside class="sidebar" id="sidebar" data-sidebar>
+  <div class="sidebar__inner">
+    <a class="sidebar__overview{% if page.url == overview_url %} is-active{% endif %}" href="{{ overview_url | relative_url }}">
+      {% include icon.html name="grid" %}
+      <span>All components</span>
+    </a>
+
+    <nav class="sidebar__nav" aria-label="Components">
+      {%- for section in sections %}
+      <a class="sidebar__heading{% if page.url == section.url %} is-active{% endif %}" href="{{ section.url | relative_url }}" style="--accent: {{ section.color | default: 'var(--brand)' }}">{{ section.title }}</a>
+
+      {%- if section.layout == "group" %}
+      {%- assign cats = all_categories | where: "group", section.group %}
+      {%- for cat in cats %}
+      {%- assign items = all_components | where: "category", cat.category | sort: "order", "last" %}
+      <details class="nav-group" style="--accent: {{ cat.color | default: section.color | default: 'var(--brand)' }}"{% if page.category == cat.category %} open{% endif %}>
+        <summary class="nav-group__title">
+          <span class="nav-group__icon">{% include icon.html name=cat.icon %}</span>
+          <span class="nav-group__label">{{ cat.title }}</span>
+          <span class="nav-group__count">{{ items.size }}</span>
+          {% include icon.html name="chevron-right" class="nav-group__chevron" %}
+        </summary>
+        <ul class="nav-group__list">
+          <li><a class="nav-link nav-link--overview{% if page.url == cat.url %} is-active{% endif %}" href="{{ cat.url | relative_url }}">Overview</a></li>
+          {%- for item in items %}
+          <li><a class="nav-link{% if page.url == item.url %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </details>
+      {%- endfor %}
+
+      {%- else %}
+      {%- assign items = all_components | where: "category", section.category | sort: "order", "last" %}
+      <ul class="nav-flat" style="--accent: {{ section.color | default: 'var(--brand)' }}">
+        {%- for item in items %}
+        <li><a class="nav-link{% if page.url == item.url %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- endfor %}
+    </nav>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-backdrop></div>

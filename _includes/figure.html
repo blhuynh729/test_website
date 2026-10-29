@@ -1,0 +1,20 @@
+{%- comment -%}
+  Image with optional caption. Click-to-zoom is added automatically.
+
+  Usage (inside a component .md file):
+    {% include figure.html src="images/wiring.png" caption="PIR sensor wired to pin 7" caption_prefix="Fig 4:" %}
+
+  Options:
+    src             Path relative to the page folder (images/x.png), an absolute /path, or a full URL
+    alt             Alt text for screen readers (defaults to the caption)
+    caption         Text under the image (Markdown allowed)
+    caption_prefix  Bold label before the caption, e.g. "Fig 1:"
+    link            Makes the caption a link (e.g. to the image source)
+    width           Width of the image, e.g. "60%" (full width on phones)
+    size            small | medium | full   (alternative to width)
+{%- endcomment -%}
+{%- assign src = include.src -%}
+{%- assign src_first = src | slice: 0 -%}
+{%- if src_first == '/' -%}{%- assign src = src | relative_url -%}{%- endif -%}
+{%- assign fig_caption = include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+<figure class="figure{% if include.size %} figure--{{ include.size }}{% endif %}"{% if include.width %} style="--fig-width: {{ include.width }}"{% endif %}><div class="figure__frame"><img src="{{ src }}" alt="{{ include.alt | default: include.caption | strip_html | escape }}" loading="lazy" decoding="async" data-zoomable></div>{%- if include.caption -%}<figcaption>{%- if include.caption_prefix -%}<strong class="figure__prefix">{{ include.caption_prefix }}</strong> {% endif -%}{%- if include.link -%}<a href="{{ include.link }}" target="_blank" rel="noopener">{{ fig_caption }}</a>{%- else -%}{{ fig_caption }}{%- endif -%}</figcaption>{%- endif -%}</figure>

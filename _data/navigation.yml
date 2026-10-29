@@ -1,0 +1,7 @@
+# Links shown in the top navigation bar.
+# `match` (optional) also highlights the link on any page whose URL contains it.
+- title: Home
+  url: /
+- title: Components
+  url: /components/
+  match: /components/

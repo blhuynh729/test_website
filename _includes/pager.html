@@ -1,0 +1,26 @@
+{%- comment -%} Previous / next links between components in the same category {%- endcomment -%}
+{%- assign siblings = site.pages | where: "layout", "component" | where: "category", page.category | sort: "order", "last" -%}
+{%- assign idx = 0 -%}
+{%- for s in siblings -%}
+  {%- if s.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign prev_i = idx | minus: 1 -%}
+{%- assign next_i = idx | plus: 1 -%}
+{%- if idx > 0 -%}{%- assign prev = siblings[prev_i] -%}{%- endif -%}
+{%- assign next = siblings[next_i] -%}
+{%- if prev or next %}
+<nav class="pager" aria-label="More in this category">
+  {%- if prev %}
+  <a class="pager__link pager__link--prev" href="{{ prev.url | relative_url }}">
+    <span class="pager__dir">{% include icon.html name="arrow-left" %} Previous</span>
+    <span class="pager__title">{{ prev.title }}</span>
+  </a>
+  {%- else %}<span></span>{% endif %}
+  {%- if next %}
+  <a class="pager__link pager__link--next" href="{{ next.url | relative_url }}">
+    <span class="pager__dir">Next {% include icon.html name="arrow-right" %}</span>
+    <span class="pager__title">{{ next.title }}</span>
+  </a>
+  {%- endif %}
+</nav>
+{%- endif %}

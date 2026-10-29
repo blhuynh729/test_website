@@ -1,0 +1,75 @@
+.callout {
+  --callout: #3b82f6;
+  display: flex;
+  gap: 14px;
+  margin: 1.4em 0;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--callout) 30%, var(--border));
+  border-left: 3px solid var(--callout);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--callout) 8%, var(--surface));
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.6em;
+  }
+}
+
+.callout--tip {
+  --callout: #10b981;
+}
+
+.callout--warning {
+  --callout: #f59e0b;
+}
+
+// Just the Docs style callouts written as an IAL after a paragraph:
+//   Some text
+//   {: .callout-warning }
+.prose {
+  .callout-note,
+  .note { --callout: #3b82f6; }
+  .callout-tip,
+  .callout-new,
+  .new { --callout: #10b981; }
+  .callout-warning,
+  .warning { --callout: #f59e0b; }
+  .callout-important,
+  .important { --callout: #8b5cf6; }
+
+  :is(p, blockquote, div):is(.callout-note, .callout-tip, .callout-new, .callout-warning, .callout-important, .note, .new, .warning, .important) {
+    margin-block: 1.4em;
+    padding: 14px 18px;
+    border: 1px solid color-mix(in srgb, var(--callout) 30%, var(--border));
+    border-left: 3px solid var(--callout);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--callout) 8%, var(--surface));
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+}
+
+.callout__icon {
+  flex-shrink: 0;
+  color: var(--callout);
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+  }
+}
+
+.callout__body {
+  min-width: 0;
+  font-size: 0.95rem;
+}
+
+.callout__title {
+  margin-bottom: 2px !important;
+  color: var(--text);
+  font-weight: 600;
+}

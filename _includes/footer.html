@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__mark">{% include icon.html name="chip" %}</span>
+      <div>
+        <strong>{{ site.title }}</strong>
+        <p>{{ site.tagline }}</p>
+      </div>
+    </div>
+    <p class="site-footer__meta">
+      {%- if site.course %}{{ site.course }} · {% endif -%}
+      © {{ 'now' | date: '%Y' }} · Built with Jekyll, hosted on GitHub Pages
+    </p>
+  </div>
+</footer>

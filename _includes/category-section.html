@@ -1,0 +1,19 @@
+{%- comment -%}
+  A category heading followed by a grid of its component cards.
+  Usage: {% include category-section.html category=cat %}
+{%- endcomment -%}
+{%- assign sec_cat = include.category -%}
+{%- assign sec_items = site.pages | where: "layout", "component" | where: "category", sec_cat.category | sort: "order", "last" -%}
+<section class="catalog-group" style="--accent: {{ sec_cat.color | default: 'var(--brand)' }}">
+  <a class="catalog-group__head reveal" href="{{ sec_cat.url | relative_url }}">
+    <span class="catalog-group__icon">{% include icon.html name=sec_cat.icon %}</span>
+    <h3>{{ sec_cat.title }}</h3>
+    <span class="catalog-group__count">{{ sec_items.size }}</span>
+    {% include icon.html name="arrow-right" class="card__arrow" %}
+  </a>
+  <div class="card-grid">
+    {%- for item in sec_items %}
+    {% include component-card.html item=item category=sec_cat index=forloop.index0 %}
+    {%- endfor %}
+  </div>
+</section>

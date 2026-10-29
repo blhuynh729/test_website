@@ -1,0 +1,32 @@
+// Breakpoints and shared mixins. Import with: @use "../abstracts/mixins" as *;
+
+$bp-sm: 640px;
+$bp-md: 960px;
+$bp-lg: 1240px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) { @content; }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+// Tinted background using the current --accent color
+@mixin accent-tint($amount: 12%) {
+  background: color-mix(in srgb, var(--accent, var(--brand)) $amount, transparent);
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

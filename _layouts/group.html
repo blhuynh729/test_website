@@ -1,0 +1,37 @@
+---
+layout: docs
+---
+{%- comment -%}
+  Layout for a group landing page (components/<group>/index.md), e.g.
+  "Environmental Sensing". Lists every category whose `group` matches.
+{%- endcomment -%}
+{%- assign cats = site.pages | where: "layout", "category" | where: "group", page.group | sort: "order" -%}
+{%- assign total = 0 -%}
+{%- for cat in cats -%}
+  {%- assign n = site.pages | where: "layout", "component" | where: "category", cat.category | size -%}
+  {%- assign total = total | plus: n -%}
+{%- endfor -%}
+<div class="group-page" style="--accent: {{ page.color | default: 'var(--brand)' }}">
+  <header class="page-hero">
+    {% include breadcrumbs.html %}
+    <div class="page-hero__main">
+      <span class="page-hero__icon reveal">{% include icon.html name=page.icon %}</span>
+      <div class="page-hero__text">
+        <p class="eyebrow reveal" style="--i: 1">{{ cats.size }} categories · {{ total }} components</p>
+        <h1 class="page-hero__title reveal" style="--i: 2">{{ page.title }}</h1>
+        {%- if page.description %}
+        <p class="page-hero__lead reveal" style="--i: 3">{{ page.description }}</p>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+
+  {%- assign intro = content | strip -%}
+  {%- if intro != "" %}
+  <div class="prose category-intro reveal">{{ content }}</div>
+  {%- endif %}
+
+  {%- for cat in cats %}
+  {% include category-section.html category=cat %}
+  {%- endfor %}
+</div>

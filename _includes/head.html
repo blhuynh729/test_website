@@ -1,0 +1,30 @@
+{%- if page.title -%}
+  {%- assign page_title = page.title | append: ' · ' | append: site.title -%}
+{%- else -%}
+  {%- assign page_title = site.title -%}
+{%- endif -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page.summary | default: page.description | default: site.description | strip_html | strip_newlines | escape }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a0e14">
+<link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+
+<script>
+  /* Runs before paint: enables JS-only styles and applies the saved theme to avoid a flash */
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    var theme = null;
+    try { theme = localStorage.getItem('theme'); } catch (e) {}
+    if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    else theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.dataset.themeResolved = theme;
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

@@ -1,0 +1,122 @@
+@use "../abstracts/mixins" as *;
+
+// Title block at the top of category, catalog, and component pages
+.page-hero {
+  position: relative;
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+
+  // Soft accent glow
+  &::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: -80px;
+    z-index: -1;
+    width: 520px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent, var(--brand)) 22%, transparent), transparent);
+    filter: blur(20px);
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+}
+
+.page-hero__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+
+  @include down($bp-sm) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.page-hero__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(140deg, var(--accent, var(--brand)), color-mix(in srgb, var(--accent, var(--brand)) 55%, #000));
+  color: #fff;
+  box-shadow: 0 16px 36px -14px color-mix(in srgb, var(--accent, var(--brand)) 90%, transparent);
+
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  // Rotating ring
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 24px;
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle, 0deg), transparent 0 70%, var(--accent, var(--brand)) 85%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin-angle 4s linear infinite;
+  }
+}
+
+.page-hero__text {
+  min-width: 0;
+}
+
+.page-hero__title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+}
+
+.page-hero__lead {
+  max-width: 62ch;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+// Jump links to each section (filled by assets/js/modules/toc.js)
+.section-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur) var(--ease-spring);
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--accent, var(--brand));
+  }
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent, var(--brand)) 50%, var(--border));
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+}

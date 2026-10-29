@@ -1,0 +1,72 @@
+@use "../abstracts/mixins" as *;
+
+// "On this page" rail with a sliding active marker (assets/js/modules/toc.js)
+.toc {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+
+  @include down($bp-lg) {
+    display: none;
+  }
+}
+
+.toc__title {
+  margin-bottom: 12px;
+  color: var(--text-subtle);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.toc__nav {
+  position: relative;
+  display: grid;
+  border-left: 1px solid var(--border);
+
+  // Sliding marker
+  &::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 2px;
+    height: var(--marker-h, 0);
+    border-radius: 2px;
+    background: var(--accent, var(--brand));
+    transform: translateY(var(--marker-y, 0));
+    transition: transform 380ms var(--ease-out), height 380ms var(--ease-out);
+  }
+}
+
+.toc__link {
+  padding: 6px 0 6px 16px;
+  color: var(--text-muted);
+  font-size: 0.87rem;
+  transition: color var(--dur-fast) ease;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.is-active {
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+.toc__link--sub {
+  padding-left: 28px;
+  font-size: 0.83rem;
+}
+
+.toc__edit {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--text-subtle);
+  font-size: 0.82rem;
+
+  &:hover {
+    color: var(--accent, var(--brand));
+  }
+}

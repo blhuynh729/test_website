@@ -1,0 +1,24 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.chip--accent {
+  border-color: color-mix(in srgb, var(--accent, var(--brand)) 40%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 12%, var(--surface));
+  color: var(--text);
+}

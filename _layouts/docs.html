@@ -1,0 +1,11 @@
+---
+layout: default
+with_sidebar: true
+---
+{%- comment -%} Shell for documentation pages: sidebar + main column {%- endcomment -%}
+<div class="docs-shell">
+  {% include sidebar.html %}
+  <main id="main" class="docs-main">
+    {{ content }}
+  </main>
+</div>

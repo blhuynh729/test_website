@@ -1,0 +1,95 @@
+@use "../abstracts/mixins" as *;
+
+// "Specs" and "What you need" cards from the page front matter
+.quick-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: calc(var(--content-max) + var(--toc-w) + 48px);
+  margin-bottom: 28px;
+}
+
+.fact-card {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.fact-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--accent, var(--brand));
+  }
+}
+
+.spec-list {
+  margin: 0;
+}
+
+.spec-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.93rem;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-align: right;
+  }
+}
+
+.parts-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.93rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    padding: 3px;
+    border-radius: 50%;
+    color: var(--accent, var(--brand));
+    @include accent-tint(14%);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+}

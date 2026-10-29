@@ -1,0 +1,44 @@
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    {%- if include.with_sidebar %}
+    <button class="icon-btn site-header__menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-sidebar-toggle>
+      {% include icon.html name="menu" %}
+    </button>
+    {%- endif %}
+
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand__mark">{% include icon.html name="chip" %}</span>
+      <span class="brand__text">{{ site.title }}</span>
+      {%- if site.course %}<span class="brand__badge">{{ site.course }}</span>{% endif %}
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      {%- for link in site.data.navigation %}
+      {%- assign active = false %}
+      {%- if page.url == link.url %}{% assign active = true %}{% endif %}
+      {%- if link.match and page.url contains link.match %}{% assign active = true %}{% endif %}
+      <a class="site-nav__link{% if active %} is-active{% endif %}" href="{{ link.url | relative_url }}">{{ link.title }}</a>
+      {%- endfor %}
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search components">
+        {% include icon.html name="search" %}
+        <span class="search-trigger__label">Search</span>
+        <kbd class="search-trigger__kbd">Ctrl K</kbd>
+      </button>
+
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        {% include icon.html name="sun" class="theme-toggle__sun" %}
+        {% include icon.html name="moon" class="theme-toggle__moon" %}
+      </button>
+
+      {%- if site.repo_url != "" and site.repo_url %}
+      <a class="icon-btn" href="{{ site.repo_url }}" aria-label="View on GitHub" target="_blank" rel="noopener">
+        {% include icon.html name="github" %}
+      </a>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"></div>
+</header>

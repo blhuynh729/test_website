@@ -1,0 +1,34 @@
+{%- comment -%}
+  Card for a top-level section on the home page: either a group (lists its
+  subcategories) or a category that has no group.
+  Usage: {% include category-card.html section=section index=forloop.index0 %}
+{%- endcomment -%}
+{%- assign card = include.section -%}
+{%- assign card_noun = card.item_label | default: 'component' -%}
+{%- assign card_count = 0 -%}
+{%- assign card_subs = nil -%}
+{%- if card.layout == "group" -%}
+  {%- assign card_subs = site.pages | where: "layout", "category" | where: "group", card.group | sort: "order" -%}
+  {%- for sub in card_subs -%}
+    {%- assign n = site.pages | where: "layout", "component" | where: "category", sub.category | size -%}
+    {%- assign card_count = card_count | plus: n -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign card_count = site.pages | where: "layout", "component" | where: "category", card.category | size -%}
+{%- endif -%}
+<a class="card category-card reveal" href="{{ card.url | relative_url }}" style="--accent: {{ card.color | default: 'var(--brand)' }}; --i: {{ include.index | default: 0 }}" data-glow>
+  <span class="category-card__icon">{% include icon.html name=card.icon %}</span>
+  <h3 class="category-card__title">{{ card.title }}</h3>
+  {%- if card.description %}
+  <p class="category-card__text">{{ card.description }}</p>
+  {%- endif %}
+  {%- if card_subs and card_subs.size > 0 %}
+  <ul class="category-card__tags">
+    {%- for sub in card_subs %}<li>{{ sub.title }}</li>{% endfor %}
+  </ul>
+  {%- endif %}
+  <span class="category-card__footer">
+    <span>{{ card_count }} {% if card_count == 1 %}{{ card_noun }}{% else %}{{ card_noun }}s{% endif %}</span>
+    {% include icon.html name="arrow-right" class="card__arrow" %}
+  </span>
+</a>

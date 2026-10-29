@@ -1,0 +1,67 @@
+@use "../abstracts/mixins" as *;
+
+// Each "## Heading" in a component page becomes one of these cards
+.doc-section {
+  position: relative;
+  margin-bottom: 28px;
+  padding: clamp(22px, 3.2vw, 34px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+
+  // Accent line that draws in when the section scrolls into view
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent, var(--brand)), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s var(--ease-out) 200ms;
+  }
+
+  &.is-visible::before,
+  html:not(.js) &::before {
+    transform: scaleX(1);
+  }
+
+  .prose & > h2 {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0;
+    margin-left: 58px;
+    margin-bottom: 0.6em;
+  }
+
+  .prose & > h2 + * {
+    margin-top: 0;
+  }
+}
+
+.doc-section__icon {
+  position: absolute;
+  top: clamp(22px, 3.2vw, 34px);
+  left: clamp(22px, 3.2vw, 34px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: var(--accent, var(--brand));
+  @include accent-tint(13%);
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.prose__intro {
+  margin-bottom: 28px;
+}

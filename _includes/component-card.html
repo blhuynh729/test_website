@@ -1,0 +1,37 @@
+{%- comment -%}
+  Usage: {% include component-card.html item=page category=cat index=forloop.index0 %}
+  `thumbnail` in the component's front matter is relative to its folder
+  (e.g. images/thumbnail.jpg), or an absolute /path or full URL.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign cat = include.category -%}
+{%- assign thumb = nil -%}
+{%- if item.thumbnail -%}
+  {%- assign thumb_first = item.thumbnail | slice: 0 -%}
+  {%- if item.thumbnail contains '://' -%}
+    {%- assign thumb = item.thumbnail -%}
+  {%- elsif thumb_first == '/' -%}
+    {%- assign thumb = item.thumbnail | relative_url -%}
+  {%- else -%}
+    {%- assign thumb = item.url | append: item.thumbnail | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+<a class="card component-card reveal" href="{{ item.url | relative_url }}" style="--accent: {{ cat.color | default: 'var(--brand)' }}; --i: {{ include.index | default: 0 }}" data-glow>
+  <div class="component-card__media">
+    {%- if thumb %}
+    <img src="{{ thumb }}" alt="" loading="lazy" decoding="async">
+    {%- else %}
+    <span class="component-card__placeholder">{% include icon.html name=cat.icon %}</span>
+    {%- endif %}
+  </div>
+  <div class="component-card__body">
+    {%- if include.show_category %}
+    <span class="component-card__eyebrow">{{ cat.title }}</span>
+    {%- endif %}
+    <h3 class="component-card__title">{{ item.title }}</h3>
+    {%- if item.summary %}
+    <p class="component-card__text">{{ item.summary }}</p>
+    {%- endif %}
+    <span class="card__cta">View guide {% include icon.html name="arrow-right" class="card__arrow" %}</span>
+  </div>
+</a>

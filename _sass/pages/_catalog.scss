@@ -1,0 +1,92 @@
+// The /components/ overview page and group pages
+
+// Top-level section (a group, or a category without one)
+.catalog-section {
+  margin-bottom: 56px;
+}
+
+.catalog-section__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+
+  h2 {
+    font-size: 1.6rem;
+    transition: color var(--dur-fast) ease;
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  &:hover h2 {
+    color: var(--accent);
+  }
+}
+
+.catalog-section__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000));
+  color: #fff;
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// A category inside a section
+.catalog-group {
+  margin-bottom: 40px;
+}
+
+.catalog-group__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  h2,
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  &:hover .card__arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+}
+
+.catalog-group__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.catalog-group__count {
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Highlighted note box.
+
+  Usage:
+    {% include callout.html type="tip" content="Use the **5V** pin, not 3.3V." %}
+    {% include callout.html type="warning" title="Careful" content="Never power a motor straight from a digital pin." %}
+
+  Types: note (default) | tip | warning
+{%- endcomment -%}
+{%- assign type = include.type | default: 'note' -%}
+{%- case type -%}
+  {%- when 'tip' -%}{%- assign icon = 'tip' -%}{%- assign label = 'Tip' -%}
+  {%- when 'warning' -%}{%- assign icon = 'warning' -%}{%- assign label = 'Warning' -%}
+  {%- else -%}{%- assign icon = 'info' -%}{%- assign label = 'Note' -%}
+{%- endcase -%}
+<div class="callout callout--{{ type }}"><span class="callout__icon">{% include icon.html name=icon %}</span><div class="callout__body"><p class="callout__title">{{ include.title | default: label }}</p>{{ include.content | markdownify }}</div></div>

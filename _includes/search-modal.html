@@ -1,0 +1,14 @@
+<dialog class="search-modal" data-search-modal aria-label="Search components">
+  <div class="search-modal__panel">
+    <div class="search-modal__field">
+      {% include icon.html name="search" %}
+      <input class="search-modal__input" type="search" placeholder="Search sensors and components…" autocomplete="off" spellcheck="false" aria-controls="search-results" data-search-input>
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="search-modal__results" id="search-results" role="listbox" data-search-results></ul>
+    <div class="search-modal__footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>Enter</kbd> open</span>
+    </div>
+  </div>
+</dialog>

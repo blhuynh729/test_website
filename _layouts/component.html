@@ -1,0 +1,102 @@
+---
+layout: docs
+---
+{%- comment -%}
+  Layout for a single sensor / component page.
+  The page's Markdown is split at every "## Heading" so each section
+  (Description, Wiring, Example Code, ...) is rendered as its own card.
+{%- endcomment -%}
+{%- assign category = site.pages | where: "layout", "category" | where: "category", page.category | first -%}
+{%- assign group = nil -%}
+{%- if category.group -%}
+  {%- assign group = site.pages | where: "layout", "group" | where: "group", category.group | first -%}
+{%- endif -%}
+{%- assign accent = category.color | default: group.color | default: 'var(--brand)' -%}
+<article class="component" style="--accent: {{ accent }}">
+  <header class="page-hero component-hero">
+    {% include breadcrumbs.html group=group category=category %}
+    <div class="page-hero__main">
+      <span class="page-hero__icon reveal">{% include icon.html name=category.icon %}</span>
+      <div class="page-hero__text">
+        <p class="eyebrow reveal" style="--i: 1">{{ category.title }}</p>
+        <h1 class="page-hero__title reveal" style="--i: 2">{{ page.title }}</h1>
+        {%- if page.summary %}
+        <p class="page-hero__lead reveal" style="--i: 3">{{ page.summary }}</p>
+        {%- endif %}
+        {%- if page.difficulty or page.keywords %}
+        <ul class="chips reveal" style="--i: 4">
+          {%- if page.difficulty %}<li class="chip chip--accent">{{ page.difficulty }}</li>{% endif %}
+          {%- for kw in page.keywords %}<li class="chip">{{ kw }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </div>
+    <nav class="section-pills reveal" style="--i: 5" aria-label="Sections on this page" data-section-pills></nav>
+  </header>
+
+  {%- if page.specs or page.parts %}
+  <div class="quick-facts">
+    {%- if page.specs %}
+    <section class="fact-card reveal" aria-labelledby="specs-title">
+      <h2 class="fact-card__title" id="specs-title">{% include icon.html name="sliders" %} Specs</h2>
+      <dl class="spec-list">
+        {%- for spec in page.specs %}
+        <div class="spec-list__row"><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </section>
+    {%- endif %}
+    {%- if page.parts %}
+    <section class="fact-card reveal" style="--i: 1" aria-labelledby="parts-title">
+      <h2 class="fact-card__title" id="parts-title">{% include icon.html name="list" %} What you need</h2>
+      <ul class="parts-list">
+        {%- for part in page.parts %}
+        <li>{% include icon.html name="check" %}<span>{{ part | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  <div class="component-body">
+    <div class="prose">
+      {%- assign parts = content | split: '<h2' -%}
+      {%- assign intro = parts | first | strip -%}
+      {%- if intro != "" %}
+      <div class="prose__intro">{{ intro }}</div>
+      {%- endif -%}
+      {%- for part in parts offset: 1 -%}
+        {%- assign bits = part | split: '"' -%}
+        {%- assign sid = bits[1] -%}
+        {%- comment -%} Pick the section icon from the heading's id {%- endcomment -%}
+        {%- assign sicon = 'bookmark' -%}
+        {%- if sid contains 'description' or sid contains 'about' or sid contains 'overview' -%}
+          {%- assign sicon = 'info' -%}
+        {%- elsif sid contains 'pinout' -%}
+          {%- assign sicon = 'chip' -%}
+        {%- elsif sid contains 'wiring' or sid contains 'connect' -%}
+          {%- assign sicon = 'plug' -%}
+        {%- elsif sid contains 'code' -%}
+          {%- assign sicon = 'code' -%}
+        {%- endif %}
+      <section class="doc-section reveal" data-section="{{ sid }}">
+        <span class="doc-section__icon">{% include icon.html name=sicon %}</span>
+        <h2{{ part }}
+      </section>
+      {%- endfor %}
+    </div>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc__inner">
+        <p class="toc__title">On this page</p>
+        <nav class="toc__nav" data-toc></nav>
+        {%- if site.repo_url and site.repo_url != "" %}
+        <a class="toc__edit" href="{{ site.repo_url }}/edit/main/{{ page.path }}" target="_blank" rel="noopener">Edit this page</a>
+        {%- endif %}
+      </div>
+    </aside>
+  </div>
+
+  {% include pager.html %}
+</article>

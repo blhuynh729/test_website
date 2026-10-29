@@ -1,0 +1,46 @@
+---
+layout: docs
+---
+{%- comment -%}
+  Layout for a category landing page (components/<group>/<category>/index.md).
+  Lists every component page whose `category` matches this page's `category`.
+{%- endcomment -%}
+{%- assign items = site.pages | where: "layout", "component" | where: "category", page.category | sort: "order", "last" -%}
+{%- assign group = nil -%}
+{%- if page.group -%}
+  {%- assign group = site.pages | where: "layout", "group" | where: "group", page.group | first -%}
+{%- endif -%}
+{%- assign noun = page.item_label | default: 'component' -%}
+<div class="category-page" style="--accent: {{ page.color | default: 'var(--brand)' }}">
+  <header class="page-hero category-hero">
+    {% include breadcrumbs.html group=group %}
+    <div class="page-hero__main">
+      <span class="page-hero__icon reveal">{% include icon.html name=page.icon %}</span>
+      <div class="page-hero__text">
+        <p class="eyebrow reveal" style="--i: 1">{% if group %}{{ group.title }} · {% endif %}{{ items.size }} {% if items.size == 1 %}{{ noun }}{% else %}{{ noun }}s{% endif %}</p>
+        <h1 class="page-hero__title reveal" style="--i: 2">{{ page.title }}</h1>
+        {%- if page.description %}
+        <p class="page-hero__lead reveal" style="--i: 3">{{ page.description }}</p>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+
+  {%- assign intro = content | strip -%}
+  {%- if intro != "" %}
+  <div class="prose category-intro reveal">{{ content }}</div>
+  {%- endif %}
+
+  {%- if items.size > 0 %}
+  <div class="card-grid">
+    {%- for item in items %}
+    {% include component-card.html item=item category=page index=forloop.index0 %}
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <div class="empty-state reveal">
+    {% include icon.html name="grid" %}
+    <p>Nothing in this category yet. Add a folder with an <code>index.md</code> inside <code>{{ page.dir }}</code>.</p>
+  </div>
+  {%- endif %}
+</div>
