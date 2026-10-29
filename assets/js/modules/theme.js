@@ -41,13 +41,17 @@ function switchWithTransition(next, button) {
 
   root.classList.add('theme-transition');
   const transition = document.startViewTransition(() => applyTheme(next));
-  transition.ready.then(() => {
-    root.animate(
-      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' },
-    );
-  });
-  transition.finished.finally(() => root.classList.remove('theme-transition'));
+  transition.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    })
+    .catch(() => { /* transition skipped (e.g. tab hidden); the theme is still applied */ });
+  transition.finished
+    .catch(() => {})
+    .finally(() => root.classList.remove('theme-transition'));
 }
 
 export function initTheme() {

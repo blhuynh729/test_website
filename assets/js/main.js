@@ -9,6 +9,7 @@ import { initSearch } from './modules/search.js';
 import { initReveal } from './modules/reveal.js';
 import { initGlow } from './modules/glow.js';
 import { initCounters } from './modules/counters.js';
+import { initCat } from './modules/cat.js';
 
 const features = [
   initTheme,
@@ -21,6 +22,7 @@ const features = [
   initReveal,
   initGlow,
   initCounters,
+  initCat,
 ];
 
 // One broken feature should never take the others down with it.

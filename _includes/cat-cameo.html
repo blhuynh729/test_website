@@ -1,0 +1,9 @@
+{%- comment -%}
+  A sleepy cat napping on top of the footer. Click (or press Enter) to pet it.
+  Styles: _sass/components/_cat-cameo.scss · Behavior: assets/js/modules/cat.js
+{%- endcomment -%}
+<button class="cat-cameo" type="button" aria-label="Pet the sleepy cat" title="Pet the cat" data-cat>
+  <span class="cat-cameo__zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+  <span class="cat-cameo__bubble" aria-live="polite" data-cat-bubble></span>
+  <img class="cat-cameo__img" src="{{ '/assets/images/eepy-cat.png' | relative_url }}" alt="" width="360" height="183" loading="lazy" decoding="async" draggable="false">
+</button>

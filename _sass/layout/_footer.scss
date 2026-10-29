@@ -1,6 +1,7 @@
 @use "../abstracts/mixins" as *;
 
 .site-footer {
+  position: relative; // anchors the cat cameo on the top edge
   border-top: 1px solid var(--border);
   background: var(--surface);
 }
