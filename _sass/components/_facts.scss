@@ -31,7 +31,7 @@
   .icon {
     width: 18px;
     height: 18px;
-    color: var(--accent, var(--brand));
+    color: var(--accent-ink, var(--brand));
   }
 }
 
@@ -84,7 +84,7 @@
     margin-top: 2px;
     padding: 3px;
     border-radius: 50%;
-    color: var(--accent, var(--brand));
+    color: var(--accent-ink, var(--brand));
     @include accent-tint(14%);
   }
 

@@ -94,7 +94,7 @@
   mark {
     border-radius: 3px;
     background: var(--mark);
-    color: inherit;
+    color: var(--text);
   }
 }
 
@@ -105,7 +105,7 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  color: var(--accent, var(--brand));
+  color: var(--accent-ink, var(--brand));
   background: color-mix(in srgb, var(--accent, var(--brand)) 14%, transparent);
 
   .icon {

@@ -39,7 +39,7 @@
   .icon {
     width: 15px;
     height: 15px;
-    color: #2dd4bf;
+    color: #ffbf00;
   }
 
   span {
@@ -75,7 +75,7 @@
   }
 
   &:focus-visible {
-    outline-color: #2dd4bf;
+    outline-color: #ffbf00;
   }
 }
 
@@ -91,9 +91,9 @@
   }
 
   &.is-copied {
-    border-color: color-mix(in srgb, #2dd4bf 40%, transparent);
-    background: color-mix(in srgb, #2dd4bf 14%, transparent);
-    color: #5eead4;
+    border-color: color-mix(in srgb, #ffbf00 40%, transparent);
+    background: color-mix(in srgb, #ffbf00 14%, transparent);
+    color: #ffd457;
 
     .code-btn__idle {
       display: none;
@@ -129,7 +129,7 @@
   padding: 18px 12px 18px 16px;
   border-right: 1px solid var(--code-border);
   background: var(--code-bg);
-  color: #3f4d63;
+  color: var(--code-muted);
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.7;

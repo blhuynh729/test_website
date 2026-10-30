@@ -32,7 +32,7 @@
     bottom: 18px;
     left: 17px;
     width: 2px;
-    background: linear-gradient(var(--brand), var(--brand-2));
+    background: linear-gradient(var(--brand), var(--gold));
     transform: scaleY(0);
     transform-origin: top;
     transition: transform 1.2s var(--ease-out) 300ms;
@@ -99,7 +99,7 @@
   height: 46px;
   border-radius: 13px;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  color: var(--accent-ink, var(--brand));
 
   .icon {
     width: 22px;

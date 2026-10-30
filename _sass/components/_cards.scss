@@ -36,7 +36,7 @@
 
     .card__arrow {
       transform: translateX(4px);
-      color: var(--accent, var(--brand));
+      color: var(--accent-ink, var(--brand));
     }
   }
 }
@@ -72,7 +72,7 @@
   height: 52px;
   margin-bottom: 6px;
   border-radius: 14px;
-  color: var(--accent);
+  color: var(--accent-ink, var(--brand));
   @include accent-tint(14%);
   transition: transform 500ms var(--ease-spring);
 
@@ -157,7 +157,7 @@
   height: 72px;
   border-radius: 20px;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-ink, var(--brand));
   box-shadow: var(--shadow-md);
   transition: transform 500ms var(--ease-spring);
 
@@ -180,7 +180,7 @@
 }
 
 .component-card__eyebrow {
-  color: var(--accent);
+  color: var(--accent-ink, var(--brand));
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;

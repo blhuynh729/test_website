@@ -18,7 +18,7 @@ p {
 
 .eyebrow {
   margin: 0 0 8px;
-  color: var(--accent, var(--brand));
+  color: var(--accent-ink, var(--brand));
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -68,7 +68,7 @@ p {
 
     &:hover,
     &:focus-visible {
-      color: var(--accent, var(--brand));
+      color: var(--accent-ink, var(--brand));
       opacity: 1;
     }
   }
@@ -79,7 +79,7 @@ p {
   }
 
   a:not(.heading-anchor) {
-    color: var(--accent, var(--brand));
+    color: var(--accent-ink, var(--brand));
     font-weight: 500;
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
@@ -105,7 +105,7 @@ p {
     }
 
     li::marker {
-      color: var(--accent, var(--brand));
+      color: var(--accent-ink, var(--brand));
     }
   }
 

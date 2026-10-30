@@ -11,7 +11,7 @@
     transition: color var(--dur-fast) ease;
 
     &:hover {
-      color: var(--accent, var(--brand));
+      color: var(--accent-ink, var(--brand));
     }
   }
 

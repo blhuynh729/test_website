@@ -43,27 +43,14 @@
   width: 68px;
   height: 68px;
   border-radius: 20px;
-  background: linear-gradient(140deg, var(--accent, var(--brand)), color-mix(in srgb, var(--accent, var(--brand)) 55%, #000));
+  // Start darker than the raw accent so the white icon keeps 3:1 contrast on light colors like amber
+  background: linear-gradient(140deg, color-mix(in oklab, var(--accent, var(--brand)) 70%, #000), color-mix(in srgb, var(--accent, var(--brand)) 55%, #000));
   color: #fff;
   box-shadow: 0 16px 36px -14px color-mix(in srgb, var(--accent, var(--brand)) 90%, transparent);
 
   .icon {
     width: 32px;
     height: 32px;
-  }
-
-  // Rotating ring
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -5px;
-    border-radius: 24px;
-    padding: 1.5px;
-    background: conic-gradient(from var(--angle, 0deg), transparent 0 70%, var(--accent, var(--brand)) 85%, transparent);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: spin-angle 4s linear infinite;
   }
 }
 
@@ -111,7 +98,7 @@
   .icon {
     width: 16px;
     height: 16px;
-    color: var(--accent, var(--brand));
+    color: var(--accent-ink, var(--brand));
   }
 
   &:hover {

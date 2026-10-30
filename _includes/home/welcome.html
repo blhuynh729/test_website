@@ -3,7 +3,9 @@
 {%- if welcome != "" or page.course_info %}
 <section class="home-section welcome">
   <div class="welcome__text reveal">
-    <p class="eyebrow">{{ page.welcome_eyebrow | default: "Welcome" }}</p>
+    {%- if page.welcome_eyebrow %}
+    <p class="eyebrow">{{ page.welcome_eyebrow }}</p>
+    {%- endif %}
     {%- if page.welcome_title %}
     <h2>{{ page.welcome_title }}</h2>
     {%- endif %}

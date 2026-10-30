@@ -25,7 +25,7 @@
   }
 
   &:hover h2 {
-    color: var(--accent);
+    color: var(--accent-ink, var(--brand));
   }
 }
 
@@ -36,7 +36,7 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(140deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000));
+  background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 70%, #000), color-mix(in srgb, var(--accent) 55%, #000));
   color: #fff;
 
   .icon {
@@ -63,7 +63,7 @@
 
   &:hover .card__arrow {
     transform: translateX(4px);
-    color: var(--accent);
+    color: var(--accent-ink, var(--brand));
   }
 }
 
@@ -74,7 +74,7 @@
   height: 38px;
   border-radius: 11px;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  color: var(--accent-ink, var(--brand));
 
   .icon {
     width: 20px;

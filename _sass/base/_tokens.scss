@@ -4,46 +4,48 @@
 
 @mixin light-theme {
   color-scheme: light;
-  --bg: #f6f8fb;
-  --bg-grid: rgba(15, 23, 42, 0.05);
+  --bg: #f5f7fa;
+  --bg-grid: rgba(2, 40, 81, 0.05);
   --surface: #ffffff;
-  --surface-2: #f1f4f9;
-  --surface-3: #e7ecf3;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0d1520;
-  --text-muted: #526075;
-  --text-subtle: #8492a6;
-  --brand: #00979d;
-  --brand-2: #2563eb;
+  --surface-2: #f0f3f8;
+  --surface-3: #e5eaf2;
+  --border: #dfe5ee;
+  --border-strong: #c7d0de;
+  --text: #0b1726;
+  --text-muted: #4f5f76;
+  --text-subtle: #57677e;
+  --brand: #022851; // Aggie Blue
+  --brand-2: #0047ba; // Gunrock
   --brand-contrast: #ffffff;
+  --gold: #ffbf00; // Aggie Gold
   --header-bg: rgba(255, 255, 255, 0.72);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.07);
-  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
-  --shadow-lg: 0 30px 60px -20px rgba(15, 23, 42, 0.28);
-  --mark: rgba(0, 151, 157, 0.18);
+  --shadow-sm: 0 1px 2px rgba(2, 40, 81, 0.05), 0 1px 3px rgba(2, 40, 81, 0.07);
+  --shadow-md: 0 10px 30px -12px rgba(2, 40, 81, 0.18);
+  --shadow-lg: 0 30px 60px -20px rgba(2, 40, 81, 0.28);
+  --mark: rgba(255, 191, 0, 0.32);
 }
 
 @mixin dark-theme {
   color-scheme: dark;
-  --bg: #070b12;
-  --bg-grid: rgba(148, 163, 184, 0.06);
-  --surface: #0d131e;
-  --surface-2: #121a27;
-  --surface-3: #1a2333;
-  --border: #1d2738;
-  --border-strong: #2b3a52;
-  --text: #e6edf5;
-  --text-muted: #9aa8bc;
-  --text-subtle: #64748b;
-  --brand: #2dd4bf;
-  --brand-2: #60a5fa;
-  --brand-contrast: #04201d;
-  --header-bg: rgba(7, 11, 18, 0.7);
+  --bg: #010c18;
+  --bg-grid: rgba(148, 170, 200, 0.06);
+  --surface: #04162a;
+  --surface-2: #071d36;
+  --surface-3: #0c2747;
+  --border: #102c4f;
+  --border-strong: #1b3d69;
+  --text: #eaf0f8;
+  --text-muted: #a3b3c9;
+  --text-subtle: #8196b3;
+  --brand: #ffbf00; // Aggie Gold
+  --brand-2: #ffd457;
+  --brand-contrast: #022851; // Aggie Blue text on gold
+  --gold: #ffbf00;
+  --header-bg: rgba(1, 12, 24, 0.72);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.75);
-  --mark: rgba(45, 212, 191, 0.22);
+  --mark: rgba(255, 191, 0, 0.22);
 }
 
 :root {
@@ -77,10 +79,18 @@
   --code-header: #121a28;
   --code-border: #1e2839;
   --code-text: #e2e8f0;
-  --code-muted: #6b7a90;
+  --code-muted: #8391a7;
   --inline-code-bg: color-mix(in srgb, var(--brand) 10%, var(--surface-2));
 
   @include light-theme;
+}
+
+// Category colors (--accent, set inline per page or card) are too light for
+// text on light backgrounds and some are too dark on navy. Text uses
+// --accent-ink instead: the accent blended toward --text, which keeps at
+// least 4.5:1 contrast in both themes.
+[style*="--accent"] {
+  --accent-ink: color-mix(in oklab, var(--accent) 55%, var(--text));
 }
 
 :root[data-theme="dark"] {

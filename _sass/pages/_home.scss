@@ -89,13 +89,13 @@
   &::before {
     top: 4%;
     left: 12%;
-    background: var(--brand);
+    background: var(--gold);
   }
 
   &::after {
     right: 10%;
     bottom: 0;
-    background: var(--brand-2);
+    background: #0047ba; // Gunrock blue in both themes
     animation-duration: 20s;
     animation-direction: alternate-reverse;
   }
@@ -105,38 +105,6 @@
   display: grid;
   justify-items: center;
   max-width: 880px;
-}
-
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 26px;
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-  backdrop-filter: blur(8px);
-}
-
-.hero__badge-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--brand);
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--brand);
-    animation: ping 1.8s var(--ease-out) infinite;
-  }
 }
 
 .hero__title {
@@ -151,59 +119,12 @@
   animation: shimmer 9s ease-in-out infinite;
 }
 
-.hero__lead {
-  max-width: 60ch;
-  margin-top: 22px;
-  color: var(--text-muted);
-  font-size: clamp(1.05rem, 2vw, 1.2rem);
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin-top: 34px;
-}
-
-.hero__stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 52px 0 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  backdrop-filter: blur(10px);
-
-  > div {
-    display: flex;
-    flex-direction: column-reverse;
-    padding: 14px 28px;
-
-    + div {
-      border-left: 1px solid var(--border);
-    }
-  }
-
-  dt {
-    color: var(--text-subtle);
-    font-size: 0.78rem;
-  }
-
-  dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.7rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  @include down($bp-sm) {
-    > div {
-      padding: 12px 16px;
-    }
-  }
 }
 
 // ---------- Sections ----------
@@ -279,7 +200,7 @@
   height: 48px;
   border-radius: 14px;
   background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #fff;
+  color: var(--brand-contrast);
   transition: transform 500ms var(--ease-spring);
 
   .icon {
