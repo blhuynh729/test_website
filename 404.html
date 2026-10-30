@@ -1,0 +1,41 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+hide_footer_cat: true
+---
+{%- comment -%}
+  GitHub Pages shows this page for any URL that doesn't exist.
+  Styles: _sass/pages/_not-found.scss
+{%- endcomment -%}
+<main id="main" class="not-found">
+  <div class="not-found__inner">
+    <div class="not-found__art">
+      <span class="not-found__code" aria-hidden="true">404</span>
+      {% include wire-tangle.html %}
+      {% include cat-cameo.html variant="large" %}
+    </div>
+
+    <p class="eyebrow reveal">Error 404</p>
+    <h1 class="not-found__title reveal" style="--i: 1">This page wandered off.</h1>
+    <p class="not-found__lead reveal" style="--i: 2">
+      Even the cat can't find it. The page may have moved or been renamed, or the link might have a typo.
+    </p>
+
+    <div class="not-found__actions reveal" style="--i: 3">
+      <a class="btn btn--primary" href="{{ '/' | relative_url }}">
+        {% include icon.html name="arrow-left" %} Back home
+      </a>
+      <a class="btn btn--ghost" href="{{ '/components/' | relative_url }}">
+        {% include icon.html name="grid" %} Browse components
+      </a>
+      <button class="btn btn--ghost" type="button" data-search-open>
+        {% include icon.html name="search" %} Search
+      </button>
+    </div>
+
+    <p class="not-found__hint reveal" style="--i: 4">
+      Psst… try petting the cat. It won't find the page, but it might cheer you up.
+    </p>
+  </div>
+</main>

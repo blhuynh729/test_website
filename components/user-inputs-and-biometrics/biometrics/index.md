@@ -1,7 +1,7 @@
 ---
 layout: "category"
 category: "biometrics"
-group: "human-sensing-and-controls"
+group: "user-inputs-and-biometrics"
 title: "Biometrics"
 icon: "heart"
 color: "#f43f5e"

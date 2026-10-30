@@ -1,5 +1,9 @@
-// Sleepy cat napping on top of the footer (see _includes/cat-cameo.html)
+// Sleepy cat (see _includes/cat-cameo.html).
+// Everything inside is sized in cqi (1% of the cat's width), so the small
+// footer cat and the large 404 cat scale the same way.
+
 .cat-cameo {
+  container-type: inline-size;
   position: absolute;
   right: clamp(16px, 6vw, 72px);
   bottom: calc(100% - 7px); // rug sits on the footer's top border
@@ -22,6 +26,20 @@
   }
 }
 
+// Bigger, in-flow version for pages like the 404
+.cat-cameo--large {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  display: block;
+  width: min(300px, 70vw);
+  margin: 0 auto;
+
+  .cat-cameo__bubble {
+    font-size: 0.9rem;
+  }
+}
+
 .cat-cameo__img {
   display: block;
   width: 100%;
@@ -41,13 +59,13 @@
   }
 }
 
-// Floating Z's above the cat's head (left side of the image)
+// ---------- Floating Z's ----------
 .cat-cameo__zzz {
   position: absolute;
   left: 14%;
   bottom: 62%;
-  width: 40px;
-  height: 46px;
+  width: 36cqi;
+  height: 42cqi;
   pointer-events: none;
   transition: opacity var(--dur) ease;
 
@@ -61,22 +79,93 @@
     line-height: 1;
     opacity: 0;
     animation: cat-z 3.6s ease-in-out infinite;
+    transition: color var(--dur) ease, text-shadow var(--dur) ease;
   }
 
-  span:nth-child(1) { font-size: 0.75rem; animation-delay: 0s; }
-  span:nth-child(2) { font-size: 0.95rem; animation-delay: 1.2s; }
-  span:nth-child(3) { font-size: 1.15rem; animation-delay: 2.4s; }
+  span:nth-child(1) { font-size: 11cqi; animation-delay: 0s; }
+  span:nth-child(2) { font-size: 14cqi; animation-delay: 1.2s; }
+  span:nth-child(3) { font-size: 17cqi; animation-delay: 2.4s; }
 
   .cat-cameo.is-awake & {
     opacity: 0;
   }
 }
 
-// Speech bubble shown when the cat is petted
+// ---------- Night sky (dark mode only) ----------
+.cat-cameo__sky {
+  position: absolute;
+  left: 30%;
+  right: -6%;
+  bottom: 78%;
+  height: 34cqi;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6cqi);
+  transition: opacity 600ms ease, transform 800ms var(--ease-out);
+}
+
+.cat-cameo__moon {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  width: 15cqi;
+  height: 15cqi;
+  filter: drop-shadow(0 0 4cqi rgba(253, 230, 138, 0.55));
+  animation: cat-moon 6s ease-in-out infinite;
+}
+
+.cat-cameo__star {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: 6cqi;
+  height: 6cqi;
+  background: #e0f2fe;
+  // 3×3 pixel "plus" star
+  clip-path: polygon(33.3% 0, 66.6% 0, 66.6% 33.3%, 100% 33.3%, 100% 66.6%, 66.6% 66.6%, 66.6% 100%, 33.3% 100%, 33.3% 66.6%, 0 66.6%, 0 33.3%, 33.3% 33.3%);
+  animation: cat-twinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.cat-cameo__star--dot {
+  width: 2.5cqi;
+  height: 2.5cqi;
+  clip-path: none;
+}
+
+@mixin night-cat {
+  .cat-cameo__sky {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cat-cameo.is-awake .cat-cameo__sky {
+    opacity: 0.3;
+  }
+
+  .cat-cameo__zzz span {
+    color: #93c5fd;
+    text-shadow: 0 0 6px rgba(147, 197, 253, 0.6);
+  }
+}
+
+[data-theme-resolved="dark"] {
+  @include night-cat;
+}
+
+// Before JS runs, fall back to the OS preference
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme-resolved]):not([data-theme="light"]) {
+    @include night-cat;
+  }
+}
+
+// ---------- Speech bubble ----------
 .cat-cameo__bubble {
   position: absolute;
   right: 4%;
   bottom: calc(100% + 8px);
+  z-index: 1;
   padding: 6px 10px;
   border: 2px solid var(--text);
   border-radius: 10px;
@@ -117,13 +206,13 @@
   }
 }
 
-// Pixel hearts spawned by cat.js on each pet
+// ---------- Pixel hearts (spawned by cat.js) ----------
 .cat-cameo__heart {
   position: absolute;
   left: var(--x, 50%);
   bottom: 55%;
-  width: 14px;
-  height: 12px;
+  width: 13cqi;
+  height: 11cqi;
   background: #f43f5e;
   // 7×6 pixel-art heart
   clip-path: polygon(
@@ -137,6 +226,7 @@
   opacity: 0;
 }
 
+// ---------- Keyframes ----------
 @keyframes cat-breathe {
   0%, 100% { transform: scale(1, 1); }
   50% { transform: scale(1.015, 1.035); }
@@ -145,7 +235,7 @@
 @keyframes cat-hop {
   0% { transform: scale(1, 1); }
   15% { transform: scale(1.1, 0.86); }
-  40% { transform: translateY(-20px) scale(0.94, 1.08); }
+  40% { transform: translateY(-18cqi) scale(0.94, 1.08); }
   62% { transform: translateY(0) scale(1.08, 0.9); }
   80% { transform: scale(0.98, 1.03); }
   100% { transform: scale(1, 1); }
@@ -154,18 +244,30 @@
 @keyframes cat-z {
   0% { opacity: 0; transform: translate(0, 0) rotate(-8deg); }
   20% { opacity: 0.9; }
-  100% { opacity: 0; transform: translate(18px, -40px) rotate(10deg); }
+  100% { opacity: 0; transform: translate(16cqi, -36cqi) rotate(10deg); }
 }
 
 @keyframes cat-heart {
   0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-  20% { opacity: 1; transform: translate(0, -10px) scale(1.15); }
-  100% { opacity: 0; transform: translate(var(--drift, 0px), -56px) scale(0.9); }
+  20% { opacity: 1; transform: translate(0, -9cqi) scale(1.15); }
+  100% { opacity: 0; transform: translate(var(--drift, 0px), -50cqi) scale(0.9); }
+}
+
+@keyframes cat-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cat-moon {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2cqi; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cat-cameo__img,
-  .cat-cameo__zzz span {
+  .cat-cameo__zzz span,
+  .cat-cameo__star,
+  .cat-cameo__moon {
     animation: none !important;
   }
 
@@ -173,6 +275,6 @@
     opacity: 0.6;
   }
 
-  .cat-cameo__zzz span:nth-child(2) { transform: translate(9px, -16px); }
-  .cat-cameo__zzz span:nth-child(3) { transform: translate(18px, -34px); }
+  .cat-cameo__zzz span:nth-child(2) { transform: translate(8cqi, -15cqi); }
+  .cat-cameo__zzz span:nth-child(3) { transform: translate(16cqi, -31cqi); }
 }

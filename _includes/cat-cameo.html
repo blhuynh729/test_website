@@ -1,9 +1,23 @@
 {%- comment -%}
-  A sleepy cat napping on top of the footer. Click (or press Enter) to pet it.
+  A sleepy cat. Click (or press Enter) to pet it.
+  Usage:
+    {% include cat-cameo.html %}                  small cat napping on the footer
+    {% include cat-cameo.html variant="large" %}  bigger cat for a page (e.g. 404)
+  In dark mode a pixel moon and stars appear above it.
   Styles: _sass/components/_cat-cameo.scss · Behavior: assets/js/modules/cat.js
 {%- endcomment -%}
-<button class="cat-cameo" type="button" aria-label="Pet the sleepy cat" title="Pet the cat" data-cat>
+<button class="cat-cameo{% if include.variant %} cat-cameo--{{ include.variant }}{% endif %}" type="button" aria-label="Pet the sleepy cat" title="Pet the cat" data-cat>
+  <span class="cat-cameo__sky" aria-hidden="true">
+    <svg class="cat-cameo__moon" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#fde68a" d="M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h3v1H2z"/>
+      <path fill="#fef3c7" d="M2 1h1v1H2zM1 2h1v1H1z"/>
+    </svg>
+    <span class="cat-cameo__star" style="--sx: 8%; --sy: 30%; --d: 0s"></span>
+    <span class="cat-cameo__star cat-cameo__star--dot" style="--sx: 38%; --sy: 0%; --d: .8s"></span>
+    <span class="cat-cameo__star" style="--sx: 58%; --sy: 45%; --d: 1.6s"></span>
+    <span class="cat-cameo__star cat-cameo__star--dot" style="--sx: 70%; --sy: 10%; --d: 2.2s"></span>
+  </span>
   <span class="cat-cameo__zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
   <span class="cat-cameo__bubble" aria-live="polite" data-cat-bubble></span>
-  <img class="cat-cameo__img" src="{{ '/assets/images/eepy-cat.png' | relative_url }}" alt="" width="360" height="183" loading="lazy" decoding="async" draggable="false">
+  <img class="cat-cameo__img" src="{{ '/assets/images/eepy-cat.png' | relative_url }}" alt="" width="360" height="183"{% unless include.variant == "large" %} loading="lazy"{% endunless %} decoding="async" draggable="false">
 </button>

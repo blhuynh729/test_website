@@ -32,6 +32,7 @@
 @use "components/search";
 @use "components/lightbox";
 @use "components/cat-cameo";
+@use "components/cat-tip";
 
 // Pages: one-off page styles
 @use "pages/home";
@@ -40,6 +41,7 @@
 @use "pages/home/getting-started";
 @use "pages/home/closing";
 @use "pages/catalog";
+@use "pages/not-found";
 
 // Utilities: animations and motion preferences (last so they win)
 @use "utilities/animations";

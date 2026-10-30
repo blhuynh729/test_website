@@ -12,6 +12,13 @@ layout: docs
   {%- assign group = site.pages | where: "layout", "group" | where: "group", category.group | first -%}
 {%- endif -%}
 {%- assign accent = category.color | default: group.color | default: 'var(--brand)' -%}
+{%- comment -%}
+  Cat tip: from _data/cat_tips.yml (keyed by page URL). A page can override it
+  with `cat_tip: "..."` in its front matter, or hide it with `cat_tip: false`.
+{%- endcomment -%}
+{%- assign cat_tip = site.data.cat_tips[page.url] -%}
+{%- if page.cat_tip != nil -%}{%- assign cat_tip = page.cat_tip -%}{%- endif -%}
+{%- assign cat_tip_shown = false -%}
 <article class="component" style="--accent: {{ accent }}">
   <header class="page-hero component-hero">
     {% include breadcrumbs.html group=group category=category %}
@@ -84,7 +91,15 @@ layout: docs
         <span class="doc-section__icon">{% include icon.html name=sicon %}</span>
         <h2{{ part }}
       </section>
+      {%- comment -%} The cat tip goes right after the Wiring section {%- endcomment -%}
+      {%- if sicon == 'plug' and cat_tip_shown == false %}
+      {% include cat-tip.html tip=cat_tip %}
+      {%- assign cat_tip_shown = true -%}
+      {%- endif %}
       {%- endfor %}
+      {%- unless cat_tip_shown %}
+      {% include cat-tip.html tip=cat_tip %}
+      {%- endunless %}
     </div>
 
     <aside class="toc" aria-label="On this page">

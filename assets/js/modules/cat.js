@@ -1,4 +1,4 @@
-// The sleepy footer cat: click it to wake it up for a moment.
+// Sleepy cats ([data-cat]): click one to wake it up for a moment.
 import { el } from './utils.js';
 
 const MESSAGES = [
@@ -31,10 +31,7 @@ function spawnHearts(cat) {
   }
 }
 
-export function initCat() {
-  const cat = document.querySelector('[data-cat]');
-  if (!cat) return;
-
+function setupCat(cat) {
   const bubble = cat.querySelector('[data-cat-bubble]');
   let pets = 0;
   let lastMessage = -1;
@@ -64,4 +61,21 @@ export function initCat() {
     clearTimeout(sleepTimer);
     sleepTimer = setTimeout(() => cat.classList.remove('is-awake'), AWAKE_MS);
   });
+}
+
+// Cat tip avatars wiggle and show a heart when petted
+function setupTipAvatar(avatar) {
+  avatar.addEventListener('click', () => {
+    avatar.classList.remove('is-purring');
+    void avatar.offsetWidth;
+    avatar.classList.add('is-purring');
+  });
+  avatar.addEventListener('animationend', (event) => {
+    if (event.animationName === 'cat-tip-purr') avatar.classList.remove('is-purring');
+  });
+}
+
+export function initCat() {
+  document.querySelectorAll('[data-cat]').forEach(setupCat);
+  document.querySelectorAll('[data-cat-tip-pet]').forEach(setupTipAvatar);
 }

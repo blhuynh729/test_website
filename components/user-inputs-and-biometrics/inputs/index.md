@@ -1,7 +1,7 @@
 ---
 layout: "category"
 category: "inputs"
-group: "human-sensing-and-controls"
+group: "user-inputs-and-biometrics"
 title: "Inputs"
 icon: "button"
 color: "#f43f5e"

@@ -1,5 +1,7 @@
 <footer class="site-footer">
+  {%- unless page.hide_footer_cat %}
   {% include cat-cameo.html %}
+  {%- endunless %}
   <div class="site-footer__inner">
     <div class="site-footer__brand">
       <span class="brand__mark">{% include icon.html name="chip" %}</span>

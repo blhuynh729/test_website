@@ -1,0 +1,147 @@
+@use "../abstracts/mixins" as *;
+
+// Cat-voiced tip on component pages (see _includes/cat-tip.html)
+.cat-tip {
+  --cat: #f59e0b;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: var(--content-max);
+  margin: 4px 0 32px;
+
+  &.is-visible .cat-tip__bubble {
+    animation: cat-tip-pop 500ms var(--ease-spring) 180ms both;
+  }
+}
+
+.cat-tip__avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: visible;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cat) 22%, var(--surface));
+  box-shadow: 3px 3px 0 var(--text);
+  cursor: pointer;
+  transition: transform 300ms var(--ease-spring);
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: rotate(-8deg) scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  // Floating heart shown while purring
+  &::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: -6px;
+    width: 14px;
+    height: 12px;
+    background: #f43f5e;
+    clip-path: polygon(
+      14.3% 0, 42.9% 0, 42.9% 16.7%, 57.1% 16.7%, 57.1% 0, 85.7% 0, 85.7% 16.7%, 100% 16.7%,
+      100% 50%, 85.7% 50%, 85.7% 66.7%, 71.4% 66.7%, 71.4% 83.3%, 57.1% 83.3%, 57.1% 100%,
+      42.9% 100%, 42.9% 83.3%, 28.6% 83.3%, 28.6% 66.7%, 14.3% 66.7%, 14.3% 50%, 0 50%, 0 16.7%, 14.3% 16.7%
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.is-purring {
+    animation: cat-tip-purr 600ms ease-in-out;
+
+    &::after {
+      animation: cat-tip-heart 900ms var(--ease-out);
+    }
+  }
+
+  @include down($bp-sm) {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.cat-tip__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 2px solid var(--text);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--cat) 75%, var(--text));
+
+  // Tail pointing back at the cat
+  &::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-left: 2px solid var(--text);
+    border-bottom: 2px solid var(--text);
+    background: var(--surface);
+    transform: rotate(45deg);
+  }
+}
+
+.cat-tip__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px !important;
+  color: color-mix(in srgb, var(--cat) 80%, var(--text));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  .icon {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.cat-tip__text {
+  margin: 0 !important;
+  color: var(--text) !important;
+  font-size: 0.97rem;
+}
+
+@keyframes cat-tip-pop {
+  from { opacity: 0; transform: translateX(-10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cat-tip-purr {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(3deg); }
+}
+
+@keyframes cat-tip-heart {
+  0% { opacity: 0; transform: translateY(4px) scale(0.5); }
+  30% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-22px) scale(0.9); }
+}

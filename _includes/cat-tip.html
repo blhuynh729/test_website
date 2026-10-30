@@ -1,0 +1,16 @@
+{%- comment -%}
+  A tip "said" by the site's cat.
+  Usage: {% include cat-tip.html tip="Text (Markdown allowed)" %}
+  Component pages show one automatically from _data/cat_tips.yml (see _layouts/component.html).
+{%- endcomment -%}
+{%- if include.tip and include.tip != "" %}
+<aside class="cat-tip reveal" aria-label="Cat tip">
+  <button class="cat-tip__avatar" type="button" aria-label="Pet the cat" title="Pet the cat" data-cat-tip-pet>
+    <img src="{{ '/assets/images/cat-face.png' | relative_url }}" alt="" width="72" height="72" loading="lazy" decoding="async" draggable="false">
+  </button>
+  <div class="cat-tip__bubble">
+    <p class="cat-tip__label">{% include icon.html name="paw" %} Cat tip</p>
+    <p class="cat-tip__text">{{ include.tip | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  </div>
+</aside>
+{%- endif %}
