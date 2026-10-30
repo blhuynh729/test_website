@@ -23,15 +23,7 @@
   align-items: center;
   gap: 16px;
   height: 100%;
-  max-width: var(--page-max);
-  margin: 0 auto;
   padding: 0 var(--gutter);
-}
-
-.site-header .site-header__menu {
-  @include up($bp-md) {
-    display: none;
-  }
 }
 
 .brand {

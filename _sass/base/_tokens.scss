@@ -2,53 +2,71 @@
 // Light values are the default; dark values apply when the user picks dark
 // or their OS prefers dark (unless they picked light).
 
+// Colors carried over from the original course site (blhuynh729.github.io):
+// UC Davis blue and gold, neutral grays, and a navy sidebar in both themes.
+
 @mixin light-theme {
   color-scheme: light;
-  --bg: #f5f7fa;
-  --bg-grid: rgba(2, 40, 81, 0.05);
+  --bg: #f8f8f8;
+  --bg-grid: rgba(0, 0, 0, 0.05);
   --surface: #ffffff;
-  --surface-2: #f0f3f8;
-  --surface-3: #e5eaf2;
-  --border: #dfe5ee;
-  --border-strong: #c7d0de;
-  --text: #0b1726;
-  --text-muted: #4f5f76;
-  --text-subtle: #57677e;
-  --brand: #022851; // Aggie Blue
-  --brand-2: #0047ba; // Gunrock
+  --surface-2: #f0f1f3;
+  --surface-3: #e6e7ea;
+  --border: #e4e4e4;
+  --border-strong: #c8c8c8;
+  --text: #1a1a1a;
+  --text-muted: #555555;
+  --text-subtle: #666666;
+  --brand: var(--ucd-blue);
+  --brand-2: var(--ucd-blue-light);
   --brand-contrast: #ffffff;
-  --gold: #ffbf00; // Aggie Gold
-  --header-bg: rgba(255, 255, 255, 0.72);
-  --shadow-sm: 0 1px 2px rgba(2, 40, 81, 0.05), 0 1px 3px rgba(2, 40, 81, 0.07);
-  --shadow-md: 0 10px 30px -12px rgba(2, 40, 81, 0.18);
-  --shadow-lg: 0 30px 60px -20px rgba(2, 40, 81, 0.28);
+  --gold: var(--ucd-gold);
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.25);
   --mark: rgba(255, 191, 0, 0.32);
+  --inline-code-text: #b84a00;
+  // Sidebar text on navy
+  --nav-text: #ffffff;
+  --nav-text-active: #ffffff;
+  --nav-text-hover: #ffffff;
 }
 
 @mixin dark-theme {
   color-scheme: dark;
-  --bg: #010c18;
-  --bg-grid: rgba(148, 170, 200, 0.06);
-  --surface: #04162a;
-  --surface-2: #071d36;
-  --surface-3: #0c2747;
-  --border: #102c4f;
-  --border-strong: #1b3d69;
-  --text: #eaf0f8;
-  --text-muted: #a3b3c9;
-  --text-subtle: #8196b3;
-  --brand: #ffbf00; // Aggie Gold
-  --brand-2: #ffd457;
-  --brand-contrast: #022851; // Aggie Blue text on gold
-  --gold: #ffbf00;
-  --header-bg: rgba(1, 12, 24, 0.72);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.75);
+  --bg: #1e1e1e;
+  --bg-grid: rgba(255, 255, 255, 0.05);
+  --surface: #252525;
+  --surface-2: #2d2d2d;
+  --surface-3: #333333;
+  --border: #353535;
+  --border-strong: #4a4a4a;
+  --text: #e0e0e0;
+  --text-muted: #b3b3b3;
+  --text-subtle: #a0a0a0;
+  --brand: var(--ucd-gold);
+  --brand-2: var(--ucd-gold-soft);
+  --brand-contrast: #1e1e1e;
+  --gold: var(--ucd-gold);
+  --header-bg: rgba(30, 30, 30, 0.8);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
   --mark: rgba(255, 191, 0, 0.22);
+  --inline-code-text: #ffa857;
+  --nav-text: #d4d4d4;
+  --nav-text-active: var(--ucd-gold);
+  --nav-text-hover: #ffffff;
 }
 
 :root {
+  // UC Davis brand
+  --ucd-blue: #022851;
+  --ucd-blue-light: #0b3d74;
+  --ucd-gold: #ffbf00;
+  --ucd-gold-soft: #ffd54f;
+
   // Typography
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Space Grotesk", var(--font-sans);
@@ -62,7 +80,7 @@
 
   // Layout
   --header-h: 64px;
-  --sidebar-w: 280px;
+  --sidebar-w: 300px;
   --toc-w: 210px;
   --content-max: 780px;
   --page-max: 1480px;
@@ -75,12 +93,12 @@
   --dur: 280ms;
 
   // Code blocks stay dark in both themes
-  --code-bg: #0c121d;
-  --code-header: #121a28;
-  --code-border: #1e2839;
-  --code-text: #e2e8f0;
-  --code-muted: #8391a7;
-  --inline-code-bg: color-mix(in srgb, var(--brand) 10%, var(--surface-2));
+  --code-bg: #2d2d2d;
+  --code-header: #333333;
+  --code-border: #3a3a3a;
+  --code-text: #d4d4d4;
+  --code-muted: #a0a0a0;
+  --inline-code-bg: var(--surface-2);
 
   @include light-theme;
 }

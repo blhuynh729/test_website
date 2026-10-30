@@ -1,15 +1,27 @@
 @use "../abstracts/mixins" as *;
 
+// Navy in both themes, like the original course site. Tokens are re-scoped
+// here so everything inside reads as light-on-navy.
 .sidebar {
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.25);
+  --text: var(--nav-text);
+  --text-muted: var(--nav-text);
+  --text-subtle: #a9b8cc;
+  --brand: var(--ucd-gold);
+
   position: sticky;
   top: var(--header-h);
   height: calc(100vh - var(--header-h));
   height: calc(100dvh - var(--header-h));
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-right: 1px solid var(--border);
+  background: var(--ucd-blue);
+  color: var(--nav-text);
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
   view-transition-name: sidebar;
 
   // Off-canvas drawer on small screens
@@ -20,7 +32,7 @@
     z-index: 70;
     width: min(320px, 86vw);
     height: 100dvh;
-    background: var(--surface);
+    background: var(--ucd-blue);
     box-shadow: var(--shadow-lg);
     transform: translateX(-105%);
     transition: transform 380ms var(--ease-out);
@@ -69,9 +81,9 @@
   align-items: center;
   gap: 8px;
   margin: 26px 12px 8px;
-  color: var(--text-subtle);
+  color: var(--nav-text);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: color var(--dur-fast) ease;
@@ -85,9 +97,12 @@
     background: var(--accent);
   }
 
-  &:hover,
+  &:hover {
+    color: var(--accent-ink);
+  }
+
   &.is-active {
-    color: var(--text);
+    color: var(--nav-text-active);
   }
 }
 
@@ -133,7 +148,7 @@
   }
 
   &:hover {
-    background: var(--surface-2);
+    @include accent-tint(18%);
   }
 }
 
@@ -204,18 +219,24 @@
     transition: height var(--dur) var(--ease-out);
   }
 
+  // Hover: wash and bar in the category's color. Active: gold bar.
   &:hover {
-    color: var(--text);
-    translate: 2px 0;
-  }
-
-  &.is-active {
-    color: var(--text);
-    font-weight: 600;
-    @include accent-tint(10%);
+    color: var(--nav-text-hover);
+    @include accent-tint(18%);
 
     &::before {
       height: 70%;
+    }
+  }
+
+  &.is-active {
+    color: var(--nav-text-active);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+
+    &::before {
+      height: 70%;
+      background: var(--ucd-gold);
     }
   }
 }
@@ -233,7 +254,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(2, 6, 12, 0.5);
+    background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(3px);
     opacity: 0;
     pointer-events: none;

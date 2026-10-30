@@ -21,6 +21,12 @@
     if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
     else theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     root.dataset.themeResolved = theme;
+    /* Sidebar width and collapsed state (desktop), saved by assets/js/modules/sidebar.js */
+    try {
+      var width = parseInt(localStorage.getItem('sidebar-width'), 10);
+      if (width >= 220 && width <= 480) root.style.setProperty('--sidebar-w', width + 'px');
+      if (localStorage.getItem('sidebar-collapsed') === '1') root.dataset.sidebar = 'collapsed';
+    } catch (e) {}
   })();
 </script>
 

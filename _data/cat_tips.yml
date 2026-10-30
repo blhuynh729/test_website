@@ -67,7 +67,7 @@
   may not see them. I'm basically invisible.
 /components/motion-and-position/proximity-and-presence/force-sensor/: >-
   Don't solder straight onto the FSR's tabs; the plastic melts. Use a breadboard or a
-  crimp connector. Then sit on it to test. That's what I do.
+  crimp connector. Then sit on it to test. That's what I'd do.
 
 # ---------------- Motion Detection ----------------
 /components/motion-and-position/motion-detection/pir-sensor/: >-
@@ -83,7 +83,7 @@
   also why things fall off tables. Not my fault.
 /components/motion-and-position/orientation-and-navigation/compass/: >-
   Keep the compass away from laptops, motors, and magnets or it'll point the wrong
-  way. Kind of like me when I hear the treat bag.
+  way. 
 /components/motion-and-position/orientation-and-navigation/accelerometer-compass/: >-
   Gyroscope readings slowly drift. Average a few seconds of readings while it sits
   still and subtract that offset. I can sit still for hours, if you need help.
@@ -108,7 +108,7 @@
   disappears. Gentle pets only.
 /components/user-inputs-and-biometrics/biometrics/oximeter/: >-
   Readings take several seconds to settle, and any movement throws them off. Hold
-  still, like a cat staring at a squirrel.
+  still, like a cat staring at a wall.
 
 # ---------------- Common Components ----------------
 /components/common-components/dc-motors/: >-
@@ -119,10 +119,10 @@
   the perfect napping temperature.
 /components/common-components/servo-motors/: >-
   Arduino resetting whenever the servo moves? The servo is pulling too much current.
-  Give it its own 5–6 V supply and share GND with the Arduino.
+  Give it its own power supply and share GND with the Arduino.
 /components/common-components/lcd/: >-
   Blank screen or a row of solid boxes? Turn the little blue contrast knob on the
   back. Fixes it nine lives out of ten.
 /components/common-components/relays/: >-
   Many relay modules are **active-LOW**: the relay clicks on when the pin goes LOW.
-  If yours seems backwards, that's why. *Click.* Was that the relay or the treat bag?
+  If yours seems backwards, that's why. *Click.* Was that the relay or the auto-feeder?

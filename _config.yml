@@ -2,8 +2,7 @@
 # Site settings
 # Edit these values to customize the site name, course, and links.
 # ---------------------------------------------------------------
-title: Arduino Component Guide
-tagline: Sensors and components, explained, wired, and ready to code.
+title: ENG 03 Component Guide
 description: >-
   A reference for Arduino sensors and components. Every page covers a
   description, a wiring diagram, and example code you can copy.

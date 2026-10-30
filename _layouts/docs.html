@@ -5,6 +5,7 @@ with_sidebar: true
 {%- comment -%} Shell for documentation pages: sidebar + main column {%- endcomment -%}
 <div class="docs-shell">
   {% include sidebar.html %}
+  <div class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-controls="sidebar" aria-label="Resize navigation" tabindex="0" data-sidebar-resizer></div>
   <main id="main" class="docs-main">
     {{ content }}
   </main>
