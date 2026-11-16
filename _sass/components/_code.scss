@@ -33,8 +33,10 @@
   min-width: 0;
   margin-right: auto;
   color: var(--code-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 
   .icon {
     width: 15px;
@@ -59,8 +61,8 @@
   border: 1px solid transparent;
   border-radius: 8px;
   color: #a7b3c4;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 
   .icon {
@@ -131,9 +133,13 @@
   background: var(--code-bg);
   color: var(--code-muted);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  line-height: 1.6;
   text-align: right;
+
+  @include down($bp-md) {
+    font-size: 0.82rem;
+  }
   user-select: none;
 
   span {
@@ -155,11 +161,15 @@
     overflow: visible;
     background: transparent;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    line-height: 1.7;
+    font-size: 0.9rem;
+    line-height: 1.6;
     tab-size: 2;
     // Show != and >= exactly as students must type them
     font-variant-ligatures: none;
+
+    @include down($bp-md) {
+      font-size: 0.82rem;
+    }
   }
 
   code {

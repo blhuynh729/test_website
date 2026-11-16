@@ -2,9 +2,9 @@
 // Keeps the active link in view. Width and collapsed state are restored
 // before paint by the inline script in _includes/head.html.
 
-const DEFAULT_WIDTH = 300; // matches --sidebar-w in _sass/base/_tokens.scss
+const DEFAULT_WIDTH = 400; // matches --sidebar-w in _sass/base/_tokens.scss
 const MIN_WIDTH = 220;
-const MAX_WIDTH = 480;
+const MAX_WIDTH = 560;
 const STEP = 16;
 
 function store(key, value) {

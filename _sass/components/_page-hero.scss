@@ -59,8 +59,13 @@
 }
 
 .page-hero__title {
-  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-size: 1.85rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+
+  @include down($bp-md) {
+    font-size: 1.45rem;
+  }
 }
 
 .page-hero__lead {

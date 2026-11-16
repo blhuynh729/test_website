@@ -13,9 +13,9 @@
 .toc__title {
   margin-bottom: 12px;
   color: var(--text-subtle);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -42,7 +42,8 @@
 .toc__link {
   padding: 6px 0 6px 16px;
   color: var(--text-muted);
-  font-size: 0.87rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   transition: color var(--dur-fast) ease;
 
   &:hover {
@@ -51,13 +52,13 @@
 
   &.is-active {
     color: var(--text);
-    font-weight: 600;
+    font-weight: 500;
   }
 }
 
 .toc__link--sub {
   padding-left: 28px;
-  font-size: 0.83rem;
+  font-size: 0.85rem;
 }
 
 .toc__edit {

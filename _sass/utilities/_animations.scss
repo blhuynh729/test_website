@@ -76,16 +76,11 @@
   animation-duration: 260ms;
 }
 
-// Theme switch: theme.js animates a circular reveal instead of a crossfade
-:root.theme-transition::view-transition-old(root),
-:root.theme-transition::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-:root.theme-transition .site-header,
-:root.theme-transition .sidebar {
-  view-transition-name: none;
+// Theme switch is instant (assets/js/modules/theme.js)
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

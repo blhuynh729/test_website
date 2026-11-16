@@ -68,9 +68,10 @@
   --ucd-gold-soft: #ffd54f;
 
   // Typography
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", var(--font-sans);
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  // Same as the original course site: Inter everywhere, system monospace for code
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   // Shape
   --radius-sm: 8px;
@@ -80,8 +81,8 @@
 
   // Layout
   --header-h: 64px;
-  --sidebar-w: 300px;
-  --toc-w: 210px;
+  --sidebar-w: 400px;
+  --toc-w: 200px;
   --content-max: 780px;
   --page-max: 1480px;
   --gutter: clamp(16px, 4vw, 48px);
