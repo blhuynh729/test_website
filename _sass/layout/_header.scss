@@ -1,21 +1,27 @@
 @use "../abstracts/mixins" as *;
 
+// Navy in both themes, like the sidebar. As in _sidebar.scss, tokens are
+// re-scoped so everything inside reads as light-on-navy: the sidebar's text
+// color, translucent white controls, and gold for the logo, focus, and highlights.
 .site-header {
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.35);
+  --text: var(--nav-text);
+  --text-muted: var(--nav-text);
+  --text-subtle: rgba(255, 255, 255, 0.78);
+  --brand: var(--ucd-gold);
+  --brand-contrast: var(--ucd-blue);
+
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  border-bottom: 1px solid transparent;
-  background: var(--header-bg);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--ucd-blue);
+  color: var(--nav-text);
   view-transition-name: site-header;
-
-  &.is-scrolled {
-    border-bottom-color: var(--border);
-    box-shadow: var(--shadow-sm);
-  }
 }
 
 .site-header__inner {
@@ -24,6 +30,14 @@
   gap: 16px;
   height: 100%;
   padding: 0 var(--gutter);
+}
+
+// Menu button opens the sidebar drawer on small screens only; on desktop the
+// sidebar has its own collapse button on its edge
+.site-header .site-header__menu {
+  @include up($bp-md) {
+    display: none;
+  }
 }
 
 .brand {
@@ -46,9 +60,8 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  background: var(--brand);
   color: var(--brand-contrast);
-  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--brand) 70%, transparent);
   transition: transform var(--dur) var(--ease-spring);
 
   .icon {
@@ -82,7 +95,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 1rem; // same size as the sidebar's section titles
   font-weight: 500;
   transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 
@@ -94,7 +107,7 @@
     bottom: 2px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--brand), var(--gold));
+    background: var(--gold);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur) var(--ease-out);
@@ -151,23 +164,26 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  height: 40px;
   padding: 0 8px 0 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
   color: var(--text-subtle);
-  font-size: 0.9rem;
+  font-size: 1rem; // same size as the sidebar's section titles
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur) ease;
 
   @include up($bp-md) {
-    min-width: 220px;
+    min-width: 280px;
   }
 
-  &:hover {
-    border-color: color-mix(in srgb, var(--brand) 50%, var(--border));
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    border-color: var(--brand);
     color: var(--text-muted);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 12%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
   }
 
   .icon {
@@ -225,7 +241,7 @@
   bottom: -1px;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--brand), var(--gold));
+  background: var(--gold);
   transform: scaleX(var(--progress, 0));
   transform-origin: left;
   opacity: 0;

@@ -14,6 +14,12 @@ h4 {
   text-wrap: balance;
 }
 
+// Heading colors step down from h1 to h4, like the original course site
+h1 { color: var(--heading-1); }
+h2 { color: var(--heading-2); }
+h3 { color: var(--heading-3); }
+h4 { color: var(--heading-4); }
+
 p {
   margin: 0;
 }
@@ -81,25 +87,26 @@ p {
 
     &:hover,
     &:focus-visible {
-      color: var(--accent-ink, var(--brand));
+      color: var(--link);
       opacity: 1;
     }
   }
 
   p,
   li {
-    color: color-mix(in srgb, var(--text) 88%, var(--text-muted));
+    color: var(--text-body);
   }
 
   a:not(.heading-anchor) {
-    color: var(--accent-ink, var(--brand));
+    color: var(--link);
     font-weight: 500;
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     text-underline-offset: 3px;
-    transition: text-decoration-color var(--dur-fast) ease;
+    transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
 
     &:hover {
+      color: var(--link-hover);
       text-decoration-color: currentColor;
     }
   }
@@ -118,7 +125,7 @@ p {
     }
 
     li::marker {
-      color: var(--accent-ink, var(--brand));
+      color: var(--text-subtle);
     }
   }
 
@@ -148,7 +155,7 @@ p {
   }
 
   img {
-    border-radius: var(--radius);
+    border-radius: 10px;
   }
 
   // Pin tables (e.g. "Sensor pin → Arduino pin")
@@ -159,15 +166,18 @@ p {
     max-width: 100%;
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 10px;
     border-spacing: 0;
     border-collapse: separate;
+    box-shadow: var(--shadow-sm);
     font-size: 0.94rem;
   }
 
+  // Gray header and striped rows, like the original course site
   thead th {
-    background: var(--surface-2);
-    color: var(--text);
+    border-bottom: 2px solid var(--border);
+    background: var(--table-head);
+    color: var(--table-head-text);
     font-size: 0.85rem;
     font-weight: 600;
     text-align: left;
@@ -176,8 +186,17 @@ p {
   th,
   td {
     padding: 10px 16px;
-    border-bottom: 1px solid var(--border);
     vertical-align: top;
+  }
+
+  td {
+    border-bottom: 1px solid var(--border);
+    background: var(--table-row);
+    color: var(--text-body);
+  }
+
+  tbody tr:nth-child(even) td {
+    background: var(--table-row-alt);
   }
 
   // Headers stay on one line; body cells wrap so wide tables fit the card
@@ -193,11 +212,11 @@ p {
     border-bottom: 0;
   }
 
-  tbody tr {
+  tbody tr td {
     transition: background-color var(--dur-fast) ease;
+  }
 
-    &:hover {
-      background: color-mix(in srgb, var(--accent, var(--brand)) 6%, transparent);
-    }
+  tbody tr:hover td {
+    background: color-mix(in srgb, var(--brand) 6%, var(--table-row));
   }
 }

@@ -1,37 +1,22 @@
 @use "../abstracts/mixins" as *;
 
-// Title block at the top of category, catalog, and component pages
+// Title block at the top of category, catalog, and component pages.
+// Flat, like the original course site: breadcrumbs, then the title over a thin rule.
 .page-hero {
   position: relative;
-  margin-bottom: 32px;
-  padding-bottom: 28px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--border);
-
-  // Soft accent glow
-  &::before {
-    content: "";
-    position: absolute;
-    top: -120px;
-    left: -80px;
-    z-index: -1;
-    width: 520px;
-    height: 360px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent, var(--brand)) 22%, transparent), transparent);
-    filter: blur(20px);
-    pointer-events: none;
-    animation: drift 14s ease-in-out infinite alternate;
-  }
 }
 
 .page-hero__main {
   display: flex;
   align-items: flex-start;
-  gap: 22px;
+  gap: 18px;
 
   @include down($bp-sm) {
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 }
 
@@ -40,17 +25,17 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 68px;
-  height: 68px;
-  border-radius: 20px;
-  // Start darker than the raw accent so the white icon keeps 3:1 contrast on light colors like amber
-  background: linear-gradient(140deg, color-mix(in oklab, var(--accent, var(--brand)) 70%, #000), color-mix(in srgb, var(--accent, var(--brand)) 55%, #000));
-  color: #fff;
-  box-shadow: 0 16px 36px -14px color-mix(in srgb, var(--accent, var(--brand)) 90%, transparent);
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent-ink, var(--brand));
+  box-shadow: var(--shadow-sm);
 
   .icon {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 }
 
@@ -70,9 +55,9 @@
 
 .page-hero__lead {
   max-width: 62ch;
-  margin-top: 12px;
-  color: var(--text-muted);
-  font-size: 1.1rem;
+  margin-top: 10px;
+  color: var(--text-body);
+  font-size: 1.05rem;
 }
 
 // Jump links to each section (filled by assets/js/modules/toc.js)
@@ -93,12 +78,13 @@
   gap: 8px;
   padding: 7px 14px 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
   color: var(--text-muted);
   font-size: 0.86rem;
   font-weight: 500;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur) var(--ease-spring);
+  transition: box-shadow var(--dur) ease, color var(--dur-fast) ease, transform var(--dur) ease;
 
   .icon {
     width: 16px;
@@ -107,8 +93,8 @@
   }
 
   &:hover {
-    border-color: color-mix(in srgb, var(--accent, var(--brand)) 50%, var(--border));
-    color: var(--text);
+    color: var(--link);
+    box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
 }

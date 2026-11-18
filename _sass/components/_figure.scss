@@ -8,15 +8,14 @@
   }
 
   figcaption {
-    margin-top: 10px;
-    color: var(--text-muted);
+    margin-top: 0.5rem;
+    color: var(--caption);
     font-size: 0.9rem;
     text-align: center;
   }
 }
 
 .figure__prefix {
-  color: var(--text);
   font-weight: 700;
 }
 
@@ -30,15 +29,14 @@
   margin-inline: auto;
 }
 
+// Plain white frame with a thin border and soft shadow, like the original site
 .figure__frame {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0 / 20px 20px,
-    var(--surface-2);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 
   img {
     width: 100%;

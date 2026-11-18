@@ -1,9 +1,7 @@
 <section class="hero">
-  {% include hero-circuit.html %}
-  <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__inner">
     <h1 class="hero__title reveal" style="--i: 1">{{ page.hero_title | default: site.title }}</h1>
-    <div class="hero__actions reveal" style="--i: 3">
+    <div class="hero__actions reveal" style="--i: 2">
       <a class="btn btn--primary" href="{{ '/components/' | relative_url }}">
         Browse components {% include icon.html name="arrow-right" %}
       </a>

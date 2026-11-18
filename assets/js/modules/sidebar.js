@@ -1,4 +1,5 @@
-// Sidebar: drawer on small screens; collapsible and resizable on desktop.
+// Sidebar: drawer on small screens (header menu button); collapsible (edge
+// button on the sidebar) and resizable on desktop.
 // Keeps the active link in view. Width and collapsed state are restored
 // before paint by the inline script in _includes/head.html.
 
@@ -25,13 +26,19 @@ export function initSidebar() {
   const toggle = document.querySelector('[data-sidebar-toggle]');
   const backdrop = document.querySelector('[data-sidebar-backdrop]');
   const resizer = document.querySelector('[data-sidebar-resizer]');
+  const collapseButton = document.querySelector('[data-sidebar-collapse]');
   const desktop = window.matchMedia('(min-width: 960px)');
 
   const isCollapsed = () => root.dataset.sidebar === 'collapsed';
 
   const syncToggle = () => {
-    const expanded = desktop.matches ? !isCollapsed() : body.classList.contains('sidebar-open');
-    toggle?.setAttribute('aria-expanded', String(expanded));
+    toggle?.setAttribute('aria-expanded', String(body.classList.contains('sidebar-open')));
+
+    // Edge button / tab on the sidebar itself (desktop only)
+    const label = isCollapsed() ? 'Expand navigation' : 'Collapse navigation';
+    collapseButton?.setAttribute('aria-expanded', String(!isCollapsed()));
+    collapseButton?.setAttribute('aria-label', label);
+    collapseButton?.setAttribute('title', label);
   };
 
   // Small screens: slide-in drawer
@@ -48,10 +55,8 @@ export function initSidebar() {
     syncToggle();
   };
 
-  toggle?.addEventListener('click', () => {
-    if (desktop.matches) setCollapsed(!isCollapsed());
-    else setOpen(!body.classList.contains('sidebar-open'));
-  });
+  toggle?.addEventListener('click', () => setOpen(!body.classList.contains('sidebar-open')));
+  collapseButton?.addEventListener('click', () => setCollapsed(!isCollapsed()));
   backdrop?.addEventListener('click', () => setOpen(false));
   desktop.addEventListener('change', () => {
     setOpen(false);

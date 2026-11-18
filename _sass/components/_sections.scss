@@ -1,12 +1,13 @@
 @use "../abstracts/mixins" as *;
 
 // Each "## Heading" in a component page becomes one of these cards
+// (white on the gray panel, soft shadow, like the original site's cards)
 .doc-section {
   position: relative;
-  margin-bottom: 28px;
-  padding: clamp(22px, 3.2vw, 34px);
+  margin-bottom: 24px;
+  padding: clamp(20px, 3vw, 32px);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 
@@ -19,7 +20,7 @@
     right: 24px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--accent, var(--brand)), transparent);
+    background: linear-gradient(90deg, var(--brand), transparent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1s var(--ease-out) 200ms;
@@ -33,9 +34,9 @@
   .prose & > h2 {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
     margin-top: 0;
-    margin-left: 58px;
+    margin-left: 54px;
     margin-bottom: 0.6em;
   }
 
@@ -46,19 +47,19 @@
 
 .doc-section__icon {
   position: absolute;
-  top: clamp(22px, 3.2vw, 34px);
-  left: clamp(22px, 3.2vw, 34px);
+  top: clamp(20px, 3vw, 32px);
+  left: clamp(20px, 3vw, 32px);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   color: var(--accent-ink, var(--brand));
-  @include accent-tint(13%);
+  @include accent-tint(12%);
 
   .icon {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 }
 

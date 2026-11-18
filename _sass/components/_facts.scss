@@ -10,10 +10,11 @@
 }
 
 .fact-card {
-  padding: 22px 24px;
+  padding: 20px 24px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .fact-card__title {
@@ -21,12 +22,12 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-family: var(--font-sans);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-subtle);
 
   .icon {
     width: 18px;
@@ -52,7 +53,7 @@
   }
 
   dt {
-    color: var(--text-muted);
+    color: var(--text-body);
   }
 
   dd {
@@ -70,6 +71,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  color: var(--text-body);
   font-size: 0.93rem;
 
   li {

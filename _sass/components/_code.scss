@@ -1,7 +1,9 @@
 @use "../abstracts/mixins" as *;
 
-// Fenced code blocks. assets/js/modules/code-blocks.js adds the header
-// (language/filename, Copy, Download) and the line-number gutter.
+// Fenced code blocks, styled like the original course site: a white
+// "macOS window" in light mode (dark in dark mode) with traffic-light dots.
+// assets/js/modules/code-blocks.js adds the header (language/filename, Copy,
+// Download) and the line-number gutter.
 .prose div.highlighter-rouge {
   position: relative;
   overflow: hidden;
@@ -9,7 +11,11 @@
   border-radius: var(--radius);
   background: var(--code-bg);
   color: var(--code-text);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--code-shadow);
+
+  @include down($bp-md) {
+    border-radius: var(--radius-sm);
+  }
 
   .doc-section & {
     margin-top: 1.4em;
@@ -20,10 +26,22 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 8px 0 16px;
+  min-height: 40px;
+  padding: 0 6px 0 12px;
   border-bottom: 1px solid var(--code-border);
   background: var(--code-header);
+
+  // Traffic-light dots
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-right: 42px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: 20px 0 0 #febc2e, 40px 0 0 #28c840;
+  }
 }
 
 .code-block__lang {
@@ -39,9 +57,9 @@
   letter-spacing: 0.02em;
 
   .icon {
-    width: 15px;
-    height: 15px;
-    color: #ffbf00;
+    width: 14px;
+    height: 14px;
+    color: var(--code-muted);
   }
 
   span {
@@ -60,7 +78,7 @@
   padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 8px;
-  color: #a7b3c4;
+  color: var(--code-muted);
   font-size: 0.85rem;
   font-weight: 600;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
@@ -71,13 +89,12 @@
   }
 
   &:hover {
-    border-color: #2a3649;
-    background: #3d3d3d;
-    color: #fff;
+    background: color-mix(in srgb, var(--code-text) 8%, transparent);
+    color: var(--code-text);
   }
 
   &:focus-visible {
-    outline-color: #ffbf00;
+    outline-color: var(--brand);
   }
 }
 
@@ -93,9 +110,9 @@
   }
 
   &.is-copied {
-    border-color: color-mix(in srgb, #ffbf00 40%, transparent);
-    background: color-mix(in srgb, #ffbf00 14%, transparent);
-    color: #ffd457;
+    border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    color: var(--link);
 
     .code-btn__idle {
       display: none;
@@ -120,7 +137,7 @@
   display: flex;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: #4a4a4a transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .code-block__gutter {

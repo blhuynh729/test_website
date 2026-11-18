@@ -1,152 +1,80 @@
 @use "../abstracts/mixins" as *;
 
+// The home page sits on the same light gray rounded panel as the docs pages
 .home {
   overflow: hidden;
-}
-
-// ---------- Hero ----------
-.hero {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: min(760px, calc(100vh - var(--header-h)));
-  padding: 96px var(--gutter) 80px;
-  isolation: isolate;
-  text-align: center;
-
-  // Blueprint grid
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -3;
-    background:
-      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0 / 44px 44px,
-      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0 / 44px 44px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-  }
-}
-
-.hero-circuit {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+  margin: 0 auto;
   width: 100%;
-  height: 100%;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+  border-radius: var(--radius-xl);
+  background: var(--panel);
 
-.hero-circuit__base {
-  stroke: var(--border-strong);
-  stroke-width: 1.5;
-  opacity: 0.7;
-}
-
-.hero-circuit__pulses path {
-  stroke: var(--brand);
-  stroke-width: 2.5;
-  stroke-dasharray: 90 1000;
-  stroke-dashoffset: 90;
-  filter: drop-shadow(0 0 6px var(--brand));
-  animation: trace 5.5s linear infinite;
-  animation-delay: var(--d, 0s);
-}
-
-.hero-circuit__pads circle {
-  fill: var(--bg);
-  stroke: var(--border-strong);
-  stroke-width: 1.5;
-  animation: pad-glow 5.5s ease-in-out infinite;
-
-  @for $i from 1 through 10 {
-    &:nth-child(#{$i}) {
-      animation-delay: #{$i * 0.45}s;
-    }
+  @include down($bp-md) {
+    border-radius: 0;
   }
 }
 
-.hero__glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    width: 46vw;
-    max-width: 620px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.32;
-    animation: drift 16s ease-in-out infinite alternate;
-  }
-
-  &::before {
-    top: 4%;
-    left: 12%;
-    background: var(--gold);
-  }
-
-  &::after {
-    right: 10%;
-    bottom: 0;
-    background: #0047ba; // Gunrock blue in both themes
-    animation-duration: 20s;
-    animation-direction: alternate-reverse;
-  }
+// ---------- Title ----------
+.hero {
+  max-width: var(--home-max);
+  margin: 0 auto;
+  padding: 40px var(--gutter) 0;
 }
 
 .hero__inner {
-  display: grid;
-  justify-items: center;
-  max-width: 880px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
 }
 
 .hero__title {
-  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-size: 1.85rem;
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  background: linear-gradient(100deg, var(--text) 20%, var(--brand) 45%, var(--brand-2) 55%, var(--text) 80%) 0 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 9s ease-in-out infinite;
+  letter-spacing: -0.02em;
+
+  @include down($bp-md) {
+    font-size: 1.45rem;
+  }
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 34px;
+  gap: 10px;
+
+  .btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.9rem;
+  }
 }
 
 // ---------- Sections ----------
 .home-section {
-  max-width: var(--page-max);
+  max-width: var(--home-max);
   margin: 0 auto;
-  padding: 56px var(--gutter);
+  padding: 36px var(--gutter);
+
+  &:last-child {
+    padding-bottom: 72px;
+  }
 }
 
 .home-section__head {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 
   h2 {
-    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    font-size: 1.4rem;
   }
 }
 
 .home-section__lead {
   max-width: 68ch;
-  margin-top: 12px;
-  color: var(--text-muted);
-  font-size: 1.05rem;
+  margin-top: 10px;
+  color: var(--text-body);
 }
 
 .card-grid--categories {
@@ -166,16 +94,17 @@
 
 .step {
   position: relative;
-  padding: 28px;
+  padding: 24px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
-  transition: border-color var(--dur) ease, transform var(--dur) var(--ease-out);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur) ease, transform var(--dur) ease;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
-    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
 
     .step__icon {
       transform: scale(1.08) rotate(-6deg);
@@ -183,23 +112,23 @@
   }
 
   h3 {
-    margin: 18px 0 8px;
-    font-size: 1.2rem;
+    margin: 16px 0 6px;
+    font-size: 1.1rem;
   }
 
   p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
+    color: var(--text-body);
+    font-size: 0.9rem;
   }
 }
 
 .step__icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--brand);
   color: var(--brand-contrast);
   transition: transform 500ms var(--ease-spring);
 

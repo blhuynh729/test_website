@@ -12,29 +12,24 @@
   }
 
   h2 {
-    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    font-size: 1.4rem;
   }
 }
 
 .welcome__prose {
-  margin-top: 18px;
-  font-size: 1.08rem;
-
-  p {
-    color: var(--text-muted);
-  }
+  margin-top: 14px;
 }
 
 .course-card {
   position: relative;
   overflow: hidden;
-  padding: 26px;
+  padding: 24px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 
-  // Gradient edge along the top
+  // Gold edge along the top
   &::before {
     content: "";
     position: absolute;
@@ -42,7 +37,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--brand), var(--gold));
+    background: var(--gold);
   }
 }
 
@@ -60,10 +55,10 @@
 .course-card__icon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--brand);
   color: var(--brand-contrast);
 
   .icon {
@@ -84,7 +79,7 @@
   border-top: 1px dashed var(--border);
 
   dt {
-    color: var(--text-muted);
+    color: var(--text-body);
     font-size: 0.9rem;
   }
 
@@ -101,15 +96,16 @@
   gap: 10px;
   margin-top: 14px;
   padding: 12px 14px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--brand) 8%, var(--surface-2));
-  color: var(--text-muted);
+  border-left: 4px solid var(--note-bar);
+  border-radius: var(--radius-sm);
+  background: var(--note-bg);
+  color: var(--note-text);
   font-size: 0.88rem;
 
   .icon {
     width: 18px;
     height: 18px;
     margin-top: 2px;
-    color: var(--brand);
+    color: var(--note-bar);
   }
 }

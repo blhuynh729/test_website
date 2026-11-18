@@ -82,14 +82,93 @@
   user-select: none;
 }
 
+// Collapse button on the sidebar's edge (desktop). When the sidebar is
+// collapsed it becomes a tab on the left edge that brings it back.
+// Brand colors: blue in light mode, gold in dark mode.
+.sidebar-collapse {
+  display: none;
+
+  @include up($bp-md) {
+    position: fixed;
+    top: calc(var(--header-h) + 20px);
+    left: var(--sidebar-w);
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    translate: -50% 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    color: var(--link);
+    transition:
+      left 280ms var(--ease-out),
+      translate 280ms var(--ease-out),
+      width 280ms var(--ease-out),
+      height 280ms var(--ease-out),
+      border-radius 280ms var(--ease-out),
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2.25;
+      rotate: 180deg;
+      transition: rotate 280ms var(--ease-out);
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: var(--brand-contrast);
+    }
+
+    [data-sidebar="collapsed"] & {
+      left: 0;
+      translate: 0 0;
+      width: 32px;
+      height: 72px;
+      border: 0;
+      border-radius: 0 12px 12px 0;
+      background: var(--brand);
+      color: var(--brand-contrast);
+
+      .icon {
+        rotate: 0deg;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: var(--brand-2);
+        color: var(--brand-contrast);
+      }
+    }
+
+    // Follow the drag handle without lagging behind
+    .is-resizing & {
+      transition: none;
+    }
+  }
+}
+
+// Light gray rounded panel beside the sidebar, like the original course site
 .docs-main {
   min-width: 0;
   // Keeps decorative glows from widening the page (clip, unlike hidden, keeps the TOC sticky)
   overflow-x: clip;
   padding: 32px var(--gutter) 96px;
+  border-radius: var(--radius-xl);
+  background: var(--panel);
+  // Component pages lay out by the panel's own width (it changes with the
+  // sidebar's width and collapsed state), not the window's
+  container: docs / inline-size;
 
-  @include up($bp-md) {
-    padding-top: 40px;
+  @include down($bp-md) {
+    border-radius: 0;
   }
 }
 
@@ -101,8 +180,13 @@
   margin-inline: auto;
 }
 
-// Component pages: the reading column is centered on screen and the
-// "On this page" rail sits in the right-hand margin
+// Component pages, by the width of the content panel:
+//   narrow  (< 872px)  one full-width reading column; "On this page" is hidden
+//                      (the section buttons under the title still jump to sections)
+//   medium             reading column on the left, "On this page" on the right
+//   wide   (>= 1276px) reading column centered, "On this page" in the right margin
+// 872 = 640 (narrowest comfortable reading column) + 32 gap + 200 TOC
+// 1276 = 780 (--content-max) + 2 × (200 TOC + 48 gap)
 .component > :not(.component-body) {
   max-width: var(--content-max);
   margin-inline: auto;
@@ -110,26 +194,50 @@
 
 .component-body {
   display: grid;
-  // Equal side tracks keep the content centered; the left one gives way first on narrower screens
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-max)) minmax(var(--toc-w), 1fr);
-  column-gap: 48px;
+  grid-template-columns: minmax(0, var(--content-max));
+  justify-content: center;
   align-items: start;
 
-  > .prose {
-    grid-column: 2;
-  }
-
   > .toc {
-    grid-column: 3;
-    justify-self: end;
-    width: var(--toc-w);
+    display: none;
+  }
+}
+
+@container docs (min-width: 872px) {
+  .component > :not(.component-body) {
+    margin-inline: 0;
   }
 
-  @include down($bp-lg) {
-    grid-template-columns: minmax(0, 1fr);
+  .component-body {
+    grid-template-columns: minmax(0, var(--content-max)) var(--toc-w);
+    justify-content: space-between;
+    column-gap: 32px;
+
+    > .toc {
+      display: block;
+    }
+  }
+}
+
+@container docs (min-width: 1276px) {
+  .component > :not(.component-body) {
+    margin-inline: auto;
+  }
+
+  .component-body {
+    // Equal side tracks keep the reading column centered
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-max)) minmax(var(--toc-w), 1fr);
+    justify-content: stretch;
+    column-gap: 48px;
 
     > .prose {
-      grid-column: 1;
+      grid-column: 2;
+    }
+
+    > .toc {
+      grid-column: 3;
+      justify-self: end;
+      width: var(--toc-w);
     }
   }
 }

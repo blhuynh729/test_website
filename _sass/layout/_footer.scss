@@ -1,9 +1,12 @@
 @use "../abstracts/mixins" as *;
 
+// Navy in both themes, matching the header and sidebar. Colors are set
+// directly (not re-scoped tokens) so the cat's speech bubble above the edge
+// keeps the page's colors.
 .site-footer {
   position: relative; // anchors the cat cameo on the top edge
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--ucd-blue);
+  color: var(--nav-text);
 }
 
 .site-footer__inner {
@@ -17,22 +20,7 @@
   padding: 28px var(--gutter);
 }
 
-.site-footer__brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  strong {
-    font-family: var(--font-display);
-  }
-
-  p {
-    color: var(--text-muted);
-    font-size: 0.88rem;
-  }
-}
-
 .site-footer__meta {
-  color: var(--text-subtle);
+  color: var(--nav-text);
   font-size: 0.84rem;
 }

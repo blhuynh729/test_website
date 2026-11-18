@@ -11,16 +11,17 @@
 .outcome {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 22px;
+  gap: 14px;
+  padding: 20px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
-  transition: border-color var(--dur) ease, transform var(--dur) var(--ease-out);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur) ease, transform var(--dur) ease;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
-    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
 
     .outcome__icon {
       transform: scale(1.08) rotate(-6deg);
@@ -31,11 +32,11 @@
 .outcome__icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--brand) 13%, transparent);
-  color: var(--brand);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: var(--link);
   transition: transform 500ms var(--ease-spring);
 
   .icon {
@@ -45,6 +46,7 @@
 }
 
 .outcome__text {
+  color: var(--text-body);
   font-weight: 500;
   line-height: 1.45;
 }

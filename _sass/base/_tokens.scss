@@ -2,31 +2,65 @@
 // Light values are the default; dark values apply when the user picks dark
 // or their OS prefers dark (unless they picked light).
 
-// Colors carried over from the original course site (blhuynh729.github.io):
-// UC Davis blue and gold, neutral grays, and a navy sidebar in both themes.
+// Colors and surfaces from the original course site (blhuynh729.github.io):
+// a white page, a light gray rounded content panel, white cards with soft
+// shadows, UC Davis blue and gold, and a navy sidebar in both themes.
 
 @mixin light-theme {
   color-scheme: light;
-  --bg: #f8f8f8;
+  --bg: #ffffff;
+  --panel: #f8f8f8;
   --bg-grid: rgba(0, 0, 0, 0.05);
   --surface: #ffffff;
   --surface-2: #f0f1f3;
   --surface-3: #e6e7ea;
-  --border: #e4e4e4;
-  --border-strong: #c8c8c8;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.18);
   --text: #1a1a1a;
+  --text-body: #5c5962;
   --text-muted: #555555;
   --text-subtle: #666666;
+  --heading-1: #1a1a1a;
+  --heading-2: #2a2a2a;
+  --heading-3: #3a3a3a;
+  --heading-4: #4a4a4a;
+  --link: var(--ucd-blue);
+  --link-hover: var(--ucd-blue-light);
   --brand: var(--ucd-blue);
   --brand-2: var(--ucd-blue-light);
   --brand-contrast: #ffffff;
   --gold: var(--ucd-gold);
-  --header-bg: rgba(255, 255, 255, 0.8);
   --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.25);
   --mark: rgba(255, 191, 0, 0.32);
   --inline-code-text: #b84a00;
+  // Code blocks: white "macOS window" in light mode
+  --code-bg: #ffffff;
+  --code-header: #ffffff;
+  --code-border: rgba(0, 0, 0, 0.06);
+  --code-text: #111827;
+  --code-muted: rgba(0, 0, 0, 0.5);
+  --code-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  // Tables
+  --table-head: #f0f0f0;
+  --table-head-text: #333333;
+  --table-row: #ffffff;
+  --table-row-alt: #fafafa;
+  // Callouts: background / left bar / text
+  --note-bg: #e8f0fe;
+  --note-bar: #1a73e8;
+  --note-text: #1a3e5c;
+  --warning-bg: #fef3e0;
+  --warning-bar: #f9a825;
+  --warning-text: #5f3b00;
+  --tip-bg: #e6f4ea;
+  --tip-bar: #34a853;
+  --tip-text: #1b4332;
+  --important-bg: #f1ebfd;
+  --important-bar: #7c4dff;
+  --important-text: #36206b;
+  --caption: rgba(0, 0, 0, 0.65);
   // Sidebar text on navy
   --nav-text: #ffffff;
   --nav-text-active: #ffffff;
@@ -36,25 +70,55 @@
 @mixin dark-theme {
   color-scheme: dark;
   --bg: #1e1e1e;
+  --panel: #252525;
   --bg-grid: rgba(255, 255, 255, 0.05);
-  --surface: #252525;
-  --surface-2: #2d2d2d;
-  --surface-3: #333333;
-  --border: #353535;
-  --border-strong: #4a4a4a;
+  --surface: #2d2d2d;
+  --surface-2: #333333;
+  --surface-3: #3a3a3a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
   --text: #e0e0e0;
+  --text-body: #d4d4d4;
   --text-muted: #b3b3b3;
   --text-subtle: #a0a0a0;
+  --heading-1: #f0f0f0;
+  --heading-2: #e0e0e0;
+  --heading-3: #d0d0d0;
+  --heading-4: #c0c0c0;
+  --link: var(--ucd-gold-soft);
+  --link-hover: var(--ucd-gold);
   --brand: var(--ucd-gold);
   --brand-2: var(--ucd-gold-soft);
   --brand-contrast: #1e1e1e;
   --gold: var(--ucd-gold);
-  --header-bg: rgba(30, 30, 30, 0.8);
   --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
   --mark: rgba(255, 191, 0, 0.22);
   --inline-code-text: #ffa857;
+  --code-bg: #2d2d2d;
+  --code-header: #333333;
+  --code-border: rgba(255, 255, 255, 0.08);
+  --code-text: #d4d4d4;
+  --code-muted: rgba(255, 255, 255, 0.5);
+  --code-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --table-head: #333333;
+  --table-head-text: #e0e0e0;
+  --table-row: #2d2d2d;
+  --table-row-alt: #313131;
+  --note-bg: rgba(26, 115, 232, 0.1);
+  --note-bar: #5e9eff;
+  --note-text: #b8d4ff;
+  --warning-bg: rgba(249, 168, 37, 0.1);
+  --warning-bar: #ffc94d;
+  --warning-text: #ffe0a0;
+  --tip-bg: rgba(52, 168, 83, 0.1);
+  --tip-bar: #5bdb7e;
+  --tip-text: #a0e8b8;
+  --important-bg: rgba(124, 77, 255, 0.12);
+  --important-bar: #b39dff;
+  --important-text: #d9ccff;
+  --caption: rgba(255, 255, 255, 0.6);
   --nav-text: #d4d4d4;
   --nav-text-active: var(--ucd-gold);
   --nav-text-hover: #ffffff;
@@ -76,8 +140,8 @@
   // Shape
   --radius-sm: 8px;
   --radius: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 26px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
 
   // Layout
   --header-h: 64px;
@@ -85,6 +149,7 @@
   --toc-w: 200px;
   --content-max: 780px;
   --page-max: 1480px;
+  --home-max: 1200px;
   --gutter: clamp(16px, 4vw, 48px);
 
   // Motion
@@ -93,12 +158,6 @@
   --dur-fast: 160ms;
   --dur: 280ms;
 
-  // Code blocks stay dark in both themes
-  --code-bg: #2d2d2d;
-  --code-header: #333333;
-  --code-border: #3a3a3a;
-  --code-text: #d4d4d4;
-  --code-muted: #a0a0a0;
   --inline-code-bg: var(--surface-2);
 
   @include light-theme;

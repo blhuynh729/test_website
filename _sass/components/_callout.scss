@@ -1,13 +1,66 @@
+// Callouts in the original course site's colors: a tinted background, a 4px
+// bar on the left, and text in a matching dark (or, in dark mode, light) tone.
+// Colors live in _sass/base/_tokens.scss (--note-*, --tip-*, --warning-*, --important-*).
+
+.callout,
+.callout--note,
+.prose .callout-note,
+.prose .note {
+  --callout-bg: var(--note-bg);
+  --callout-bar: var(--note-bar);
+  --callout-text: var(--note-text);
+}
+
+.callout--tip,
+.prose .callout-tip,
+.prose .callout-new,
+.prose .tip,
+.prose .new {
+  --callout-bg: var(--tip-bg);
+  --callout-bar: var(--tip-bar);
+  --callout-text: var(--tip-text);
+}
+
+.callout--warning,
+.prose .callout-warning,
+.prose .warning {
+  --callout-bg: var(--warning-bg);
+  --callout-bar: var(--warning-bar);
+  --callout-text: var(--warning-text);
+}
+
+.prose .callout-important,
+.prose .important {
+  --callout-bg: var(--important-bg);
+  --callout-bar: var(--important-bar);
+  --callout-text: var(--important-text);
+}
+
+// Box from {% include callout.html %} (icon + body)
 .callout {
-  --callout: #3b82f6;
   display: flex;
-  gap: 14px;
-  margin: 1.4em 0;
-  padding: 16px 18px;
-  border: 1px solid color-mix(in srgb, var(--callout) 30%, var(--border));
-  border-left: 3px solid var(--callout);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--callout) 8%, var(--surface));
+  gap: 12px;
+}
+
+// Shared box. Just the Docs style callouts are written as an IAL after a paragraph:
+//   Some text
+//   {: .callout-warning }
+.callout,
+.prose :is(p, blockquote, div):is(.callout-note, .callout-tip, .callout-new, .callout-warning, .callout-important, .note, .tip, .new, .warning, .important) {
+  margin-block: 1.25em;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--callout-bar);
+  border-radius: var(--radius-sm);
+  background: var(--callout-bg);
+  color: var(--callout-text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  p,
+  li,
+  strong {
+    color: inherit;
+  }
 
   p {
     margin: 0;
@@ -16,46 +69,18 @@
   p + p {
     margin-top: 0.6em;
   }
-}
 
-.callout--tip {
-  --callout: #10b981;
-}
-
-.callout--warning {
-  --callout: #f59e0b;
-}
-
-// Just the Docs style callouts written as an IAL after a paragraph:
-//   Some text
-//   {: .callout-warning }
-.prose {
-  .callout-note,
-  .note { --callout: #3b82f6; }
-  .callout-tip,
-  .callout-new,
-  .new { --callout: #10b981; }
-  .callout-warning,
-  .warning { --callout: #f59e0b; }
-  .callout-important,
-  .important { --callout: #8b5cf6; }
-
-  :is(p, blockquote, div):is(.callout-note, .callout-tip, .callout-new, .callout-warning, .callout-important, .note, .new, .warning, .important) {
-    margin-block: 1.4em;
-    padding: 14px 18px;
-    border: 1px solid color-mix(in srgb, var(--callout) 30%, var(--border));
-    border-left: 3px solid var(--callout);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--callout) 8%, var(--surface));
-    color: var(--text);
-    font-size: 0.9rem;
-    line-height: 1.6;
+  // A leading "**Note:**" sits on its own line, as on the original site
+  > strong:first-child,
+  > p:first-child > strong:first-child {
+    display: block;
+    margin-bottom: 0.25rem;
   }
 }
 
 .callout__icon {
   flex-shrink: 0;
-  color: var(--callout);
+  color: var(--callout-bar);
 
   .icon {
     width: 20px;
@@ -66,12 +91,9 @@
 
 .callout__body {
   min-width: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
 }
 
 .callout__title {
   margin-bottom: 2px !important;
-  color: var(--text);
   font-weight: 600;
 }

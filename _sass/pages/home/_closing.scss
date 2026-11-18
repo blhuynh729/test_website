@@ -1,57 +1,40 @@
-// Sign-off banner at the bottom of the home page
+// Sign-off banner at the bottom of the home page: a plain white card
 .closing {
-  position: relative;
   display: grid;
   justify-items: center;
-  gap: 14px;
-  overflow: hidden;
-  padding: clamp(40px, 6vw, 72px) 24px;
-  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
-  border-radius: var(--radius-xl);
-  background:
-    linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0 / 32px 32px,
-    var(--surface);
+  gap: 12px;
+  padding: clamp(32px, 5vw, 56px) 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   text-align: center;
-  isolation: isolate;
-}
-
-.closing__glow {
-  position: absolute;
-  inset: -40%;
-  z-index: -1;
-  background:
-    radial-gradient(closest-side at 30% 50%, color-mix(in srgb, var(--brand) 22%, transparent), transparent),
-    radial-gradient(closest-side at 70% 50%, color-mix(in srgb, var(--brand-2) 18%, transparent), transparent);
-  animation: drift 14s ease-in-out infinite alternate;
 }
 
 .closing__icon {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 17px;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--brand);
   color: var(--brand-contrast);
-  box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--brand) 80%, transparent);
   animation: float 4s ease-in-out infinite;
 
   .icon {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 }
 
 .closing__title {
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
 .closing__text {
   max-width: 52ch;
-  color: var(--text-muted);
-  font-size: 1.1rem;
+  color: var(--text-body);
 }
 
 .closing__actions {
@@ -59,5 +42,5 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 8px;
 }

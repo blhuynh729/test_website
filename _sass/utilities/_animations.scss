@@ -30,29 +30,14 @@
   100% { transform: scale(1); opacity: 1; }
 }
 
-@keyframes drift {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(40px, 30px) scale(1.12); }
-}
-
 @keyframes float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -6px; }
 }
 
-@keyframes shimmer {
-  0%, 100% { background-position: 0% 0; }
-  50% { background-position: 100% 0; }
-}
-
 @keyframes trace {
   from { stroke-dashoffset: 90; }
   to { stroke-dashoffset: -1000; }
-}
-
-@keyframes pad-glow {
-  0%, 70%, 100% { stroke: var(--border-strong); }
-  80% { stroke: var(--brand); }
 }
 
 // Scroll reveal: elements start hidden only when JS is running.
@@ -95,9 +80,5 @@
 
   .js .reveal {
     opacity: 1;
-  }
-
-  .hero-circuit__pulses {
-    display: none;
   }
 }

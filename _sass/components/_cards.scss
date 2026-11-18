@@ -9,25 +9,25 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   isolation: isolate;
-  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) ease, border-color var(--dur) ease;
+  transition: transform var(--dur) ease, box-shadow var(--dur) ease;
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent, var(--brand)) 16%, transparent), transparent 60%);
+    background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent, var(--brand)) 8%, transparent), transparent 60%);
     opacity: 0;
     transition: opacity var(--dur) ease;
   }
 
+  // Lift and deepen the shadow on hover, like the original site's cards
   &:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--accent, var(--brand)) 45%, var(--border));
+    transform: translateY(-2px);
     box-shadow: var(--shadow-md);
 
     &::before {
@@ -60,25 +60,25 @@
 
 // Category card (home page)
 .category-card {
-  gap: 10px;
-  padding: 24px;
-  min-height: 220px;
+  gap: 8px;
+  padding: 20px;
+  min-height: 200px;
 }
 
 .category-card__icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 6px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+  border-radius: 10px;
   color: var(--accent-ink, var(--brand));
   @include accent-tint(14%);
   transition: transform 500ms var(--ease-spring);
 
   .icon {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
   }
 
   .category-card:hover & {
@@ -87,12 +87,14 @@
 }
 
 .category-card__title {
-  font-size: 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .category-card__text {
-  color: var(--text-muted);
-  font-size: 0.93rem;
+  color: var(--text-subtle);
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .category-card__tags {
@@ -104,8 +106,8 @@
   list-style: none;
 
   li {
-    padding: 2px 9px;
-    border-radius: 999px;
+    padding: 2px 8px;
+    border-radius: 6px;
     color: var(--text-muted);
     font-size: 0.78rem;
     font-weight: 500;
@@ -133,9 +135,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
-    linear-gradient(160deg, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface-2));
+  background: #ffffff;
 
   img {
     width: 100%;
@@ -153,12 +153,11 @@
 .component-card__placeholder {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background: var(--surface);
-  color: var(--accent-ink, var(--brand));
-  box-shadow: var(--shadow-md);
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  color: color-mix(in oklab, var(--accent) 55%, #1a1a1a);
   transition: transform 500ms var(--ease-spring);
 
   .icon {
@@ -188,12 +187,14 @@
 }
 
 .component-card__title {
-  font-size: 1.08rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .component-card__text {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--text-subtle);
+  font-size: 0.85rem;
+  line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

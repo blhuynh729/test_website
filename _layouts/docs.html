@@ -6,6 +6,9 @@ with_sidebar: true
 <div class="docs-shell">
   {% include sidebar.html %}
   <div class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-controls="sidebar" aria-label="Resize navigation" tabindex="0" data-sidebar-resizer></div>
+  <button class="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation" title="Collapse navigation" data-sidebar-collapse>
+    {% include icon.html name="chevron-right" %}
+  </button>
   <main id="main" class="docs-main">
     {{ content }}
   </main>
